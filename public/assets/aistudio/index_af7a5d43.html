@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shri Ji - CSC &amp; MP Online</title>
+  <meta name="application-name" content="Shri Ji">
+  <meta name="apple-mobile-web-app-title" content="Shri Ji">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0a2463">
+  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230a2463'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='%23f97316'/%3E%3Ctext x='96' y='112' font-size='74' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%3C/text%3E%3Ctext x='96' y='152' font-size='26' font-weight='bold' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EShri Ji%3C/text%3E%3C/svg%3E">
+  <link id="apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230a2463'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='%23f97316'/%3E%3Ctext x='96' y='112' font-size='74' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%3C/text%3E%3Ctext x='96' y='152' font-size='26' font-weight='bold' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EShri Ji%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --blue-900: #0a2463; --blue-800: #0f368c; --blue-700: #1649b8;
+      --blue-100: #e8f0fe; --blue-50: #f3f7ff;
+      --saffron: #f97316; --saffron-dark: #ea580c; --saffron-light: #ffedd5;
+      --green: #16a34a; --red: #dc2626; --text: #0f172a; --muted: #475569;
+      --border: #dbe4f0; --bg: #f4f7fc; --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 82px; }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+    .tricolor { height: 5px; background: linear-gradient(90deg, #ff9933 33.3%, #fff 33.3%, #fff 66.6%, #138808 66.6%); }
+
+    .header { background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 60%, var(--blue-700) 100%); color: #fff; box-shadow: 0 8px 24px rgba(10,36,99,0.16); }
+    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.16); }
+    .badges, .top-right { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-time { background: rgba(249,115,22,0.25); border-color: rgba(251,146,60,0.5); color: #ffedd5; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .pill-btn { background: #fff; color: var(--blue-900); border: none; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .pill-admin { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; color: rgba(255,255,255,0.88); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: #fff; color: var(--blue-900); }
+
+    .header-main { padding: 18px 0 28px; display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 860px) { .header-main { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .brand { display: flex; align-items: flex-start; gap: 13px; }
+    .logo-box { width: 56px; height: 56px; min-width: 56px; border-radius: 15px; background: linear-gradient(135deg, var(--saffron), #fb923c); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; line-height: 1.05; border: 2px solid rgba(255,255,255,0.45); user-select: none; -webkit-tap-highlight-color: transparent; }
+    .brand h1 { font-size: clamp(1.22rem, 3.1vw, 1.85rem); font-weight: 800; line-height: 1.2; }
+    .brand-sub { color: #dbeafe; font-size: 0.88rem; margin-top: 3px; }
+    .brand-meta { display: flex; flex-wrap: wrap; gap: 7px 15px; margin-top: 8px; font-size: 0.84rem; color: #e2e8f0; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 45px; padding: 10px 16px; border-radius: 12px; border: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.15s; }
+    .btn:active { transform: scale(0.98); }
+    .btn-call { background: var(--saffron); color: #fff; }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-chat { background: #fff; color: var(--blue-900); }
+    .btn-blue { background: var(--blue-800); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+
+    .search-wrap { margin-top: -18px; position: relative; z-index: 10; }
+    .search-card { background: #fff; border-radius: 16px; padding: 15px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(10,36,99,0.1); }
+    .search-row { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 760px) { .search-row { flex-direction: row; } }
+    .input-box { position: relative; flex: 1; }
+    .search-input { width: 100%; min-height: 48px; padding: 11px 42px 11px 40px; border-radius: 12px; border: 2px solid #cbd9f0; background: var(--blue-50); font-size: 0.95rem; }
+    .s-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); }
+    .s-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: none; background: #e2e8f0; display: none; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; }
+    .s-clear.show { display: inline-flex; }
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
+    .chip-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .chip { background: var(--blue-50); border: 1px solid #d5e2f7; color: var(--blue-800); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
+    .section { padding: 24px 0 12px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .sec-title { font-size: clamp(1.18rem, 2.5vw, 1.48rem); font-weight: 800; color: var(--blue-900); border-left: 5px solid var(--saffron); padding-left: 10px; }
+    .count-pill { background: var(--blue-100); color: var(--blue-800); padding: 4px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+    .tab { flex: 0 0 auto; min-height: 42px; padding: 8px 14px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .tab.active { background: var(--blue-800); border-color: var(--blue-800); color: #fff; }
+    .tab-c { font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; background: rgba(15,54,140,0.1); color: var(--blue-800); }
+    .tab.active .tab-c { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 13px; margin-top: 8px; }
+    @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; cursor: pointer; transition: 0.16s; text-align: left; box-shadow: 0 2px 8px rgba(10,36,99,0.05); }
+    .card:hover { transform: translateY(-2px); border-color: var(--blue-700); }
+    .card-top { display: flex; gap: 11px; align-items: flex-start; }
+    .c-ico { width: 42px; height: 42px; min-width: 42px; border-radius: 11px; background: var(--blue-50); border: 1px solid #dbe7fe; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+    .c-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--blue-800); background: var(--blue-50); padding: 2px 7px; border-radius: 6px; margin-bottom: 4px; }
+    .c-title { font-size: 0.98rem; font-weight: 800; line-height: 1.28; }
+    .c-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .c-desc { font-size: 0.83rem; color: var(--muted); }
+    .c-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 9px; border-top: 1px dashed #e2e8f0; }
+    .doc-txt { font-size: 0.76rem; font-weight: 700; color: var(--blue-700); }
+    .cta-pill { font-size: 0.78rem; font-weight: 700; color: var(--saffron-dark); background: var(--saffron-light); padding: 4px 9px; border-radius: 7px; }
+    .empty { grid-column: 1 / -1; background: #fff; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 28px 18px; text-align: center; }
+
+    .problem-box { background: linear-gradient(135deg, #fff 0%, #fffaf5 100%); border: 2px solid #fed7aa; border-radius: 18px; padding: 20px; margin-top: 10px; }
+    .problem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 720px) { .problem-grid { grid-template-columns: 1fr 1fr; } }
+    .full { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--blue-900); }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 0.92rem; }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    .footer { background: var(--blue-900); color: #e2e8f0; margin-top: 34px; padding: 28px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .footer h3 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+    .footer p { font-size: 0.88rem; margin-bottom: 5px; color: #cbd5e1; }
+    .footer-btm { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 18px; padding-top: 14px; text-align: center; font-size: 0.82rem; color: #94a3b8; }
+
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; padding: 8px 10px; }
+    .mobile-bar .btn { min-height: 44px; padding: 8px 6px; font-size: 0.82rem; }
+    @media (min-width: 860px) { .mobile-bar { display: none; } body { padding-bottom: 20px; } }
+    .float-chat { position: fixed; bottom: 22px; right: 22px; z-index: 45; background: linear-gradient(135deg, var(--blue-800), var(--blue-700)); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 12px 18px; font-weight: 800; font-size: 0.92rem; cursor: pointer; display: none; align-items: center; gap: 8px; box-shadow: 0 10px 26px rgba(10,36,99,0.35); }
+    @media (min-width: 860px) { .float-chat { display: inline-flex; } }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; backdrop-filter: blur(3px); }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
+    .modal-head { background: linear-gradient(135deg, var(--blue-900), var(--blue-800)); color: #fff; padding: 15px 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 2; }
+    .close-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+    .modal-body { padding: 16px; }
+    .doc-box { background: var(--blue-50); border: 1.5px solid #cfe0fc; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .doc-box h4 { color: var(--blue-900); font-size: 0.95rem; margin-bottom: 9px; }
+    .doc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .doc-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; font-weight: 600; }
+    .book-box { background: #fffaf5; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 14px; }
+    .book-box h4 { color: var(--saffron-dark); font-size: 0.95rem; margin-bottom: 10px; }
+    .book-fields { display: grid; gap: 9px; }
+    .book-fields input { padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; width: 100%; }
+
+    .chat-box { display: flex; flex-direction: column; height: 78vh; max-height: 580px; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; background: #eef3fb; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; }
+    .msg-bot { align-self: flex-start; background: #fff; border: 1px solid #dbe4f0; border-bottom-left-radius: 4px; }
+    .msg-user { align-self: flex-end; background: var(--blue-800); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-time { font-size: 0.68rem; opacity: 0.7; margin-top: 4px; display: block; }
+    .msg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-btn { font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .chat-quick { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: #fff; border-top: 1px solid #e2e8f0; }
+    .chat-input-bar { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #dbe4f0; }
+    .chat-input-bar input { flex: 1; padding: 10px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 0.92rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .stat-tile { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--blue-800); }
+    .stat-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .admin-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 1px solid #dbe4f0; border-radius: 10px; margin-bottom: 8px; background: #fff; }
+    .admin-item.hidden-srv { opacity: 0.55; background: #f8fafc; }
+    .admin-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sec-warn { background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; margin-top: 10px; }
+    .sec-ok { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #166534; padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px; }
+    .code-pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px; font-size: 0.74rem; overflow-x: auto; margin-top: 6px; font-family: monospace; white-space: pre; }
+
+    /* Built-in QR Poster */
+    .qr-poster-card { border: 3px solid var(--blue-900); border-radius: 16px; overflow: hidden; text-align: center; background: #fff; }
+    .qr-poster-head { background: linear-gradient(135deg, var(--blue-900), var(--blue-700)); color: #fff; padding: 16px 12px; }
+    .qr-frame { display: inline-block; padding: 14px; border: 3px dashed var(--blue-800); border-radius: 16px; background: #f8fafc; margin: 10px 0; }
+    #appQrCode { background: #fff; padding: 8px; border-radius: 10px; display: inline-block; }
+
+    @media print {
+      body.printing-qr > *:not(#qrModal) { display: none !important; }
+      body.printing-qr #qrModal { position: static; background: #fff; padding: 0; display: block !important; }
+      body.printing-qr #qrModal .modal { box-shadow: none; max-height: none; max-width: 100%; }
+      body.printing-qr #qrModal .modal-head, body.printing-qr #qrControls { display: none !important; }
+    }
+  </style>
+<link rel="manifest" href="blob:null/b4b6176b-e476-4ae2-9272-0094ff2d1fc8"></head>
+<body>
+  <div class="tricolor"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="badges">
+          <span class="badge"><span class="dot"></span> CSC ID: 667537640014</span>
+          <span class="badge badge-time" id="lbl-timing">⏰ सुबह 7:30 से रात 8:30 बजे तक</span>
+        </div>
+        <div class="top-right">
+          <button type="button" class="pill-btn pill-admin" onclick="openQrModal()">📲 QR पोस्टर</button>
+          <button type="button" class="pill-btn" id="lbl-install" onclick="openInstallHelp()">📲 "Shri Ji" ऐप सेव करें</button>
+          <div class="lang-toggle" role="group">
+            <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+            <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div class="brand">
+          <div class="logo-box" id="secretLogo" onclick="handleLogoTap()"><span style="font-size:1.2rem;">श्री</span><span style="font-size:0.62rem;">Shri Ji</span></div>
+          <div>
+            <h1 id="lbl-shop">श्री जी CSC पॉइंट &amp; श्री जी MP Online</h1>
+            <div class="brand-sub" id="lbl-shop-sub">Shri Ji CSC Point &amp; Digital Seva Kendra</div>
+            <div class="brand-meta">
+              <span id="lbl-prop">👤 प्रो.: जीवन सिंह राजपूत</span>
+              <span id="lbl-addr">📍 बस स्टैंड, ग्राम अरनिया कलां</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="tel:9399778372" class="btn btn-call" id="lbl-call">📞 अभी कॉल करें</a>
+          <a href="https://wa.me/919399778372?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%9C%E0%A5%80%20CSC%20%E0%A4%AA%E0%A5%89%E0%A4%87%E0%A4%82%E0%A4%9F%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%91%E0%A4%A8%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%A8%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" class="btn btn-wa" id="lbl-wa">💬 WhatsApp करें</a>
+          <button type="button" class="btn btn-chat" id="lbl-inapp-msg" onclick="openChat()">✉️ ऐप में मैसेज करें</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container search-wrap">
+    <div class="search-card">
+      <div class="search-row">
+        <div class="input-box">
+          <span class="s-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="सेवा खोजें (जैसे: कृषि यंत्र, आयुष्मान, खसरा, Jamin, जाति, PAN, Fino)...">
+          <button type="button" id="clearSearch" class="s-clear">✕</button>
+        </div>
+        <a href="#problem-section" class="btn btn-call" id="lbl-jump-prob">✍️ अपनी परेशानी लिखें</a>
+      </div>
+      <div class="chips">
+        <span class="chip-label" id="lbl-popular">लोकप्रिय खोज:</span>
+        <button type="button" class="chip" onclick="quickSearch('कृषि यंत्र')">🚜 कृषि यंत्र योजना</button>
+        <button type="button" class="chip" onclick="quickSearch('आयुष्मान')">आयुष्मान / Ayushman</button>
+        <button type="button" class="chip" onclick="quickSearch('समग्र')">समग्र ID / Samagra</button>
+        <button type="button" class="chip" onclick="quickSearch('खसरा')">खसरा / Khasra / Jamin</button>
+        <button type="button" class="chip" onclick="quickSearch('जाति')">जाति / Caste</button>
+        <button type="button" class="chip" onclick="quickSearch('Fino')">Fino बैंक / AEPS</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section">
+      <div class="sec-head">
+        <h2 class="sec-title" id="lbl-cat-title">हमारी सभी ऑनलाइन सेवाएं</h2>
+        <span class="count-pill" id="resultCount">44 सेवाएं</span>
+      </div>
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <section class="section" id="problem-section">
+      <div class="problem-box">
+        <h2 class="sec-title" id="lbl-prob-title">अपनी परेशानी / समस्या लिखकर भेजें</h2>
+        <p style="margin-top:6px; color:var(--muted); font-size:0.9rem;" id="lbl-prob-desc">
+          अगर आपके फॉर्म में कोई गलती है, पैसे अटक गए हैं, या समझ नहीं आ रहा कौन सा आवेदन करें — तो नीचे लिखकर सीधे WhatsApp पर भेजें।
+        </p>
+        <form id="problemForm" class="problem-grid" onsubmit="sendProblemWA(event)">
+          <div class="field">
+            <label for="pName" id="lbl-p-name">ग्राहक का नाम (Customer Name) *</label>
+            <input type="text" id="pName" required="" placeholder="अपना पूरा नाम लिखें">
+          </div>
+          <div class="field">
+            <label for="pMobile" id="lbl-p-mobile">मोबाइल नंबर (Mobile Number) *</label>
+            <input type="tel" id="pMobile" required="" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+          </div>
+          <div class="field full">
+            <label for="pCat" id="lbl-p-cat">समस्या का प्रकार (Problem Category) *</label>
+            <select id="pCat" required="">
+              <option value="फॉर्म / दस्तावेज सुधार (Form / Document Correction)">फॉर्म / दस्तावेज सुधार (Form / Document Correction)</option>
+              <option value="सरकारी योजना जानकारी (Govt Scheme Information)">सरकारी योजना जानकारी (Govt Scheme Information)</option>
+              <option value="बैंकिंग / पेमेंट समस्या (Banking / Payment Issue)">बैंकिंग / पेमेंट समस्या (Banking / Payment Issue)</option>
+              <option value="नया आवेदन (New Application)">नया आवेदन (New Application)</option>
+              <option value="अन्य (Other)">अन्य (Other)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="pText" id="lbl-p-text">अपनी परेशानी विस्तार से लिखें (Describe Your Problem) *</label>
+            <textarea id="pText" required="" placeholder="यहाँ अपनी समस्या लिखें... जैसे: मेरे समग्र ID या आधार में नाम गलत है, या मुझे नई योजना की जानकारी चाहिए"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn btn-wa" style="width:100%; min-height:50px; font-size:1rem;" id="lbl-p-btn">
+              📲 सीधे WhatsApp पर भेजें / Send Problem on WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 id="lbl-f-shop">श्री जी CSC पॉइंट &amp; श्री जी MP Online</h3>
+          <p id="lbl-f-prop">प्रो.: जीवन सिंह राजपूत (Jeevan Singh Rajput)</p>
+          <p>CSC ID: <strong>667537640014</strong></p>
+          <p id="lbl-f-addr">📍 बस स्टैंड, ग्राम अरनिया कलां (Bus Stand, Arniya Kalan)</p>
+        </div>
+        <div>
+          <h3 id="lbl-f-time-h">दुकान खुलने का समय (Shop Timings)</h3>
+          <p id="lbl-f-time">🕒 सुबह 7:30 से रात 8:30 बजे तक</p>
+          <p>7:30 AM – 8:30 PM (सभी दिन खुला)</p>
+        </div>
+        <div>
+          <h3 id="lbl-f-cont-h">संपर्क नंबर (Contact / WhatsApp)</h3>
+          <p>📞 <a href="tel:9399778372" style="color:#fff; font-weight:700;">9399778372</a> (WhatsApp)</p>
+          <p>📞 <a href="tel:9179363142" style="color:#fff; font-weight:700;">9179363142</a></p>
+          <p style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="pill-btn" onclick="openQrModal()">📲 दुकान का QR कोड पोस्टर</button>
+          </p>
+        </div>
+      </div>
+      <div class="footer-btm" id="lbl-f-copy">© 2026 श्री जी CSC पॉइंट &amp; श्री जी MP Online — डिजिटल सेवा केंद्र, अरनिया कलां</div>
+    </div>
+  </footer>
+
+  <button type="button" class="float-chat" onclick="openChat()" id="lbl-float-chat">💬 ऐप में मैसेज करें</button>
+  <div class="mobile-bar">
+    <a href="tel:9399778372" class="btn btn-call" id="lbl-m-call">📞 कॉल</a>
+    <button type="button" class="btn" style="background:var(--blue-800); color:#fff;" onclick="openChat()" id="lbl-m-chat">✉️ मैसेज</button>
+    <a href="https://wa.me/919399778372" target="_blank" rel="noopener" class="btn btn-wa" id="lbl-m-wa">💬 WhatsApp</a>
+  </div>
+
+  <!-- Service Modal -->
+  <div class="modal-bg" id="serviceModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.76rem; color:#fed7aa; font-weight:700;" id="mCat"></div>
+          <h3 id="mTitle" style="font-size:1.12rem; margin-top:2px;"></h3>
+          <div id="mSub" style="font-size:0.82rem; color:#dbeafe;"></div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="mDesc" style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;"></p>
+        <div class="doc-box">
+          <h4 id="lbl-m-docs">📋 आवश्यक दस्तावेज (Required Documents):</h4>
+          <ul class="doc-list" id="mDocs"></ul>
+        </div>
+        <form class="book-box" onsubmit="bookServiceWA(event)">
+          <h4 id="lbl-m-book">⚡ इस सेवा के लिए सीधे WhatsApp बुकिंग करें:</h4>
+          <div class="book-fields">
+            <input type="text" id="bName" required="" placeholder="आपका नाम / Your Name *">
+            <input type="tel" id="bMobile" required="" maxlength="10" pattern="[0-9]{10}" placeholder="मोबाइल नंबर / Mobile Number *">
+            <input type="text" id="bNote" placeholder="अतिरिक्त जानकारी (वैकल्पिक) / Note (Optional)">
+            <button type="submit" class="btn btn-wa" id="lbl-m-send">📲 WhatsApp पर बुक करें (9399778372)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Modal -->
+  <div class="modal-bg" id="chatModal" onclick="if(event.target===this) closeChat()">
+    <div class="modal chat-box">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.05rem;">💬 श्री जी सहायता केंद्र (In-App Message)</h3>
+          <div style="font-size:0.76rem; color:#dbeafe;">यहाँ मैसेज लिखें • तुरंत जानकारी पाएं या दुकानदार को भेजें</div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeChat()">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-quick">
+        <button type="button" class="chip" onclick="sendQuickChat('दुकान खुलने का समय और पता क्या है?')">⏰ समय व पता</button>
+        <button type="button" class="chip" onclick="sendQuickChat('किसान कृषि यंत्र योजना के दस्तावेज बताएं')">🚜 कृषि यंत्र</button>
+        <button type="button" class="chip" onclick="sendQuickChat('आयुष्मान कार्ड के लिए क्या दस्तावेज लगेंगे?')">🏥 आयुष्मान</button>
+        <button type="button" class="chip" onclick="sendQuickChat('खसरा नकल व जमीन के काम की जानकारी चाहिए')">🗺️ खसरा</button>
+      </div>
+      <form class="chat-input-bar" onsubmit="sendChat(event)">
+        <input type="text" id="chatInput" required="" placeholder="यहाँ अपना मैसेज लिखें...">
+        <button type="submit" class="btn btn-call" style="min-height:42px; padding:8px 15px;">भेजें ➤</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Install Help Modal -->
+  <div class="modal-bg" id="installModal" onclick="if(event.target===this) closeInstallHelp()">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 style="font-size:1.08rem;">📲 "Shri Ji" ऐप अपने फोन में सेव करें</h3><div style="font-size:0.78rem; color:#dbeafe;">Save Shri Ji App on Home Screen</div></div>
+        <button type="button" class="close-btn" onclick="closeInstallHelp()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="doc-box">
+          <h4>मोबाइल स्क्रीन पर "Shri Ji" नाम से सेव करने का तरीका:</h4>
+          <ul class="doc-list">
+            <li><span>1️⃣</span><span>Chrome के ऊपर दाईं ओर <strong>3 डॉट (⋮)</strong> दबाएं।</span></li>
+            <li><span>2️⃣</span><span><strong>"Add to Home screen"</strong> या <strong>"Install app"</strong> चुनें।</span></li>
+            <li><span>3️⃣</span><span>नाम <strong>"Shri Ji"</strong> चेक करके <strong>Add</strong> दबाएं!</span></li>
+          </ul>
+        </div>
+        <div id="nativeInstallWrap" style="display:none; margin-bottom:10px;">
+          <button type="button" class="btn btn-wa" style="width:100%;" onclick="triggerNativeInstall()">📲 अभी "Shri Ji" इंस्टॉल करें</button>
+        </div>
+        <button type="button" class="btn btn-call" style="width:100%;" onclick="closeInstallHelp()">ठीक है (OK)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in QR Poster Modal -->
+  <div class="modal-bg" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.08rem;">📲 दुकान का QR कोड पोस्टर</h3>
+          <div style="font-size:0.76rem; color:#dbeafe;">प्रिंट करके दुकान पर चिपकाएं या WhatsApp पर भेजें</div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeQrModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="qrControls" class="doc-box">
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="qrUrlInput" placeholder="यहाँ अपना ऐप लिंक डालें (जैसे: https://shrijicsc.netlify.app)" style="flex:1; padding:9px; border-radius:8px; border:1.5px solid #94a3b8; font-size:0.86rem;">
+            <button type="button" class="mini-btn" style="background:var(--blue-800); color:#fff; padding:9px 12px;" onclick="generateCustomQr()">QR बनाएं</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="mini-btn" style="background:var(--green); color:#fff;" onclick="setQrPreset('wa')">💬 WhatsApp QR</button>
+            <button type="button" class="mini-btn" style="background:var(--saffron); color:#fff;" onclick="setQrPreset('call')">📞 कॉल QR</button>
+            <button type="button" class="mini-btn" style="background:#e2e8f0;" onclick="downloadQrPng()">⬇️ इमेज सेव</button>
+            <button type="button" class="mini-btn" style="background:var(--blue-800); color:#fff;" onclick="printQrPoster()">🖨️ पोस्टर प्रिंट</button>
+          </div>
+        </div>
+
+        <div class="qr-poster-card">
+          <div class="tricolor"></div>
+          <div class="qr-poster-head">
+            <div style="display:inline-block; background:#f97316; padding:2px 10px; border-radius:999px; font-size:0.74rem; font-weight:800; margin-bottom:4px;">CSC ID: 667537640014</div>
+            <h3 style="font-size:1.18rem;">श्री जी CSC पॉइंट &amp; श्री जी MP Online</h3>
+            <div style="font-size:0.8rem; color:#dbeafe;">प्रो.: जीवन सिंह राजपूत • बस स्टैंड, ग्राम अरनिया कलां</div>
+          </div>
+          <div style="padding:16px 12px;">
+            <div id="qrPosterTitle" style="font-size:1.05rem; font-weight:800; color:#ea580c;"></div>
+            <div id="qrPosterSub" style="font-size:0.8rem; color:var(--muted); margin-top:2px;"></div>
+            <div class="qr-frame">
+              <div id="appQrCode"></div>
+              <div style="margin-top:8px; background:#0a2463; color:#fff; padding:4px 12px; border-radius:999px; font-size:0.8rem; font-weight:800;">Shri Ji App</div>
+            </div>
+            <div id="qrLinkDisplay" style="font-size:0.74rem; color:var(--blue-800); font-weight:700; word-break:break-all;"></div>
+          </div>
+          <div style="background:#0a2463; color:#fff; padding:10px; font-size:0.82rem;">
+            📞 संपर्क / WhatsApp: <strong style="color:#fed7aa;">9399778372, 9179363142</strong> • ⏰ सुबह 7:30 से रात 8:30
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner-Only Protected Admin Modal (Stealth Entry) -->
+  <div class="modal-bg" id="adminModal" onclick="if(event.target===this) closeAdmin()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.08rem;">🔐 मालिक कंट्रोल पैनल (Owner Only)</h3>
+          <div style="font-size:0.76rem; color:#dbeafe;">केवल जीवन सिंह राजपूत द्वारा सुरक्षित प्रवेश</div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAdmin()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminLockBox" class="doc-box" onsubmit="unlockAdmin(event)" style="display: block;">
+          <h4>🛡️ केवल मालिक का सीक्रेट पासवर्ड डालें</h4>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+            सुरक्षा नियम: 3 बार गलत पासवर्ड डालने पर यह पैनल 5 मिनट के लिए लॉक हो जाएगा।
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input type="password" id="adminPinInput" required="" autocomplete="off" placeholder="अपना सीक्रेट पासवर्ड / PIN लिखें" style="flex:1; padding:10px; border-radius:9px; border:1.5px solid #cbd5e1;" value="">
+            <button type="submit" class="btn btn-blue">अनलॉक करें</button>
+          </div>
+          <div id="lockWarnBox" class="sec-warn" style="display:none;"></div>
+        </form>
+
+        <div id="adminBody" style="display: none;">
+          <div class="sec-ok" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span>✅ मालिक मोड चालू है (बंद करते ही ऑटो-लॉक हो जाएगा)</span>
+            <button type="button" class="mini-btn" style="background:var(--red); color:#fff;" onclick="lockAdminNow()">🔒 तुरंत लॉक करें</button>
+          </div>
+
+          <form class="doc-box" onsubmit="changeOwnerPassword(event)" style="border-color:#fca5a5; background:#fff7f7;">
+            <h4 style="color:#991b1b;">🔑 नया मालिक पासवर्ड सेट करें (Encrypted Lock)</h4>
+            <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
+              अपना खुद का मजबूत पासवर्ड (जैसे अक्षर + अंक) सेट करें। सेव करने के बाद <b>"अपडेटेड index.html डाउनलोड करें"</b> जरूर दबाएं।
+            </p>
+            <div style="display:grid; gap:7px;">
+              <input type="password" id="newOwnerPass" required="" minlength="6" placeholder="नया पासवर्ड (कम से कम 6 अक्षर/अंक)" style="padding:9px; border-radius:8px; border:1.5px solid #cbd5e1;" value="">
+              <input type="password" id="confirmOwnerPass" required="" minlength="6" placeholder="नया पासवर्ड दोबारा लिखें" style="padding:9px; border-radius:8px; border:1.5px solid #cbd5e1;" value="">
+              <button type="submit" class="btn btn-red" style="min-height:40px;">🔐 नया पासवर्ड लॉक सेव करें</button>
+            </div>
+          </form>
+
+          <div class="doc-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h4>📊 लाइव गिनती (Live Analytics)</h4>
+              <button type="button" class="mini-btn" style="background:var(--blue-800); color:#fff;" onclick="loadLiveStats()">🔄 रिफ्रेश करें</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-tile"><div class="stat-num" id="stVisits">4</div><div class="stat-lbl">ऐप खोला गया</div></div>
+              <div class="stat-tile"><div class="stat-num" id="stInstalls">0</div><div class="stat-lbl">ऐप इंस्टॉल/सेव</div></div>
+              <div class="stat-tile"><div class="stat-num" id="stViews">1</div><div class="stat-lbl">कुल योजना देखी</div></div>
+            </div>
+            <div id="stTopList" style="font-size:0.82rem; color:var(--text);"></div>
+            <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #93c5fd;">
+              <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;">फ्री Firebase Database URL (सभी फोन से गिनती जोड़ने के लिए):</label>
+              <div style="display:flex; gap:6px;">
+                <input type="url" id="fbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" style="flex:1; padding:8px; border-radius:8px; border:1.5px solid #94a3b8; font-size:0.84rem;">
+                <button type="button" class="mini-btn" style="background:var(--green); color:#fff;" onclick="saveFbUrl()">सेव करें</button>
+              </div>
+              <details style="margin-top:8px; font-size:0.76rem; color:var(--blue-900);">
+                <summary style="cursor:pointer; font-weight:700;">🛡️ Firebase डेटाबेस सुरक्षा Rules (ताकि कोई डेटा न मिटा पाए)</summary>
+                <div class="code-pre">{
+  "rules": {
+    "stats": {
+      ".read": true,
+      "visits": { ".write": "newData.isNumber() &amp;&amp; (!data.exists() || newData.val() == data.val() + 1)" },
+      "installs": { ".write": "newData.isNumber() &amp;&amp; (!data.exists() || newData.val() == data.val() + 1)" },
+      "views": {
+        "$id": { ".write": "newData.isNumber() &amp;&amp; (!data.exists() || newData.val() == data.val() + 1)" }
+      }
+    }
+  }
+}</div>
+              </details>
+            </div>
+          </div>
+
+          <form class="book-box" onsubmit="saveAdminService(event)" style="margin-bottom:14px;">
+            <h4 id="adminFormTitle">➕ नई योजना / सेवा जोड़ें</h4>
+            <input type="hidden" id="aEditId" value="">
+            <div class="problem-grid" style="margin-top:8px; gap:10px;">
+              <div class="field">
+                <label>श्रेणी (Category)</label>
+                <select id="aCat">
+                  <option value="govt">सरकारी कार्ड &amp; योजनाएं</option>
+                  <option value="cert">प्रमाण पत्र &amp; राजस्व</option>
+                  <option value="exam">परीक्षा फॉर्म &amp; छात्र</option>
+                  <option value="bank">बैंकिंग &amp; बिल</option>
+                  <option value="telecom">मोबाइल, SIM &amp; टिकट</option>
+                  <option value="print">प्रिंटिंग, फोटो &amp; फ्रेम</option>
+                </select>
+              </div>
+              <div class="field"><label>आइकन इमोजी</label><input type="text" id="aIcon" value="🏛️" maxlength="4"></div>
+              <div class="field"><label>योजना का नाम (हिंदी) *</label><input type="text" id="aHi" required="" placeholder="जैसे: किसान कृषि यंत्र योजना"></div>
+              <div class="field"><label>Service Name (English)</label><input type="text" id="aEn" placeholder="e.g. Krishi Yantra Yojana"></div>
+              <div class="field full"><label>विवरण (Description Hindi)</label><input type="text" id="aDescHi" placeholder="छोटी जानकारी..."></div>
+              <div class="field full"><label>आवश्यक दस्तावेज (कॉमा या नई लाइन से अलग लिखें) *</label><textarea id="aDocs" required="" placeholder="आधार कार्ड, खसरा नकल, बैंक पासबुक"></textarea></div>
+              <div class="field full"><label>खोज शब्द (Keywords)</label><input type="text" id="aKw" placeholder="krishi yantra tractor kisan"></div>
+              <div class="full" style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-wa" style="flex:1;">💾 सेवा सेव करें</button>
+                <button type="button" class="btn" style="background:#e2e8f0;" onclick="resetAdminForm()">साफ़ करें</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="doc-box">
+            <h4>🌐 बदलाव और नया पासवर्ड हमेशा के लिए सेव करने के लिए:</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue" style="flex:1;" onclick="exportUpdatedHtml()">📥 अपडेटेड index.html डाउनलोड करें</button>
+              <button type="button" class="btn btn-red" onclick="resetDefaultServices()">🔄 डिफ़ॉल्ट रीसेट</button>
+            </div>
+          </div>
+
+          <input type="text" id="adminFilter" oninput="renderAdminList()" placeholder="लिस्ट में सेवा खोजें..." style="width:100%; padding:9px 12px; border-radius:9px; border:1.5px solid #cbd5e1; margin-bottom:8px;">
+          <div id="adminList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="appScript">
+    /*ADMIN_AUTH_START*/
+    const DEFAULT_OWNER_HASH = "";
+    /*ADMIN_AUTH_END*/
+    /*CONFIG_START*/
+    const DEFAULT_TRACK_DB_URL = "";
+    /*CONFIG_END*/
+
+    let OWNER_HASH = localStorage.getItem("shriji_owner_hash") || DEFAULT_OWNER_HASH;
+    let TRACK_DB_URL = localStorage.getItem("shriji_fb_url") || DEFAULT_TRACK_DB_URL;
+    let currentLang = "hi";
+    let activeCat = "all";
+    let selectedService = null;
+    let deferredPrompt = null;
+    let adminUnlocked = false;
+    let adminIdleTimer = null;
+
+    const CATEGORIES = [
+      { id: "all", icon: "🌐", hi: "सभी सेवाएं", en: "All Services" },
+      { id: "govt", icon: "🏛️", hi: "सरकारी कार्ड & योजनाएं", en: "Govt Cards & Schemes" },
+      { id: "cert", icon: "📜", hi: "प्रमाण पत्र & राजस्व", en: "Certificates & Land" },
+      { id: "exam", icon: "🎓", hi: "परीक्षा फॉर्म & छात्र", en: "Exams & Students" },
+      { id: "bank", icon: "🏦", hi: "बैंकिंग & बिल", en: "Banking & Bills" },
+      { id: "telecom", icon: "🚆", hi: "मोबाइल, SIM & टिकट", en: "Telecom & Travel" },
+      { id: "print", icon: "🖨️", hi: "प्रिंटिंग, फोटो & फ्रेम", en: "Printing & Frames" }
+    ];
+
+    /*SERVICES_START*/
+    const DEFAULT_SERVICES = [{"id":"srv_1797017823819","cat":"govt","icon":"🏡","hi":"मध्य प्रदेश में स्वामित्व योजना","en":"SVAMITVA","descHi":"रजिस्ट्री","descEn":"रजिस्ट्री","kw":"रजिस्ट्री मध्य प्रदेश में स्वामित्व योजना SVAMITVA","docs":[]},{"id":"srv_1797017482014","cat":"bank","icon":"📜","hi":"Bank statement","en":"statement of any bank","descHi":"किसी भी बैंक का सेंटमेंट","descEn":"किसी भी बैंक का सेंटमेंट","kw":"St Bank statement statement of any bank","docs":["आधार कार्ड पेन कार्ड फोन नंबर"]},{"id":"krishiyantra","cat":"govt","icon":"🚜","hi":"किसान कृषि यंत्र अनुदान योजना","en":"MP e-Krishi Yantra Anudan Yojana","descHi":"रोटावेटर, थ्रेशर, सीड ड्रिल, स्प्रिंकलर व कृषि यंत्रों पर 40%-50% सरकारी सब्सिडी आवेदन (dbt.mpdage.org)।","descEn":"Apply for 40%-50% MP Govt subsidy on Rotavator, Thresher, Seed Drill & irrigation tools.","kw":"किसान कृषि यंत्र अनुदान सब्सिडी रोटावेटर थ्रेशर ड्रिप स्प्रिंकलर krishi yantra anudan subsidy mpdage tractor","docs":["आधार कार्ड (Aadhaar Card)","किसान ID / समग्र ID (AgriStack Farmer ID / Samagra ID)","जमीन की खसरा / बी-1 नकल (Land Khasra / B1 Record)","बैंक पासबुक - सिंगल खाता NPCI लिंक (Bank Passbook)","ट्रैक्टर RC (ट्रैक्टर चलित यंत्र के लिए / Tractor RC)","जाति प्रमाण पत्र - SC/ST हेतु (Caste Certificate if SC/ST)","धरोहर राशि DD व आधार लिंक मोबाइल (Earnest Money DD & Mobile)"]},{"id":"ayushman","cat":"govt","icon":"🏥","hi":"आयुष्मान भारत कार्ड","en":"Ayushman Bharat Card","descHi":"5 लाख रुपये तक मुफ्त इलाज वाला आयुष्मान कार्ड बनाना, e-KYC एवं डाउनलोड।","descEn":"New Ayushman health card creation, e-KYC and card download up to ₹5 Lakh.","kw":"आयुष्मान कार्ड हेल्थ कार्ड ayushman bharat golden health card ekyc pmjay","docs":["आधार कार्ड (Aadhaar Card)","समग्र आईडी / राशन कार्ड (Samagra ID / Ration Card)","आधार से लिंक मोबाइल नंबर (Linked Mobile Number)"]},{"id":"samagra","cat":"govt","icon":"👨‍👩‍👧‍👦","hi":"समग्र ID बनाना, अपडेट व e-KYC","en":"Samagra ID New, Update & e-KYC","descHi":"नई परिवार/सदस्य समग्र ID जोड़ना, नाम/जन्मतिथि सुधार व आधार e-KYC।","descEn":"New Samagra family/member ID, profile correction and Aadhaar e-KYC.","kw":"समग्र आईडी samagra id sssm ekyc parivar id member add सुधार","docs":["आधार कार्ड (Aadhaar Card)","पुरानी समग्र आईडी (Existing Samagra ID - if any)","मोबाइल नंबर (Mobile Number)","जन्म/विवाह प्रमाण पत्र (Birth/Marriage Proof if needed)"]},{"id":"sambal","cat":"govt","icon":"🪪","hi":"संबल 2.0 कार्ड","en":"Sambal 2.0 Card","descHi":"असंगठित श्रमिक पंजीयन (संबल कार्ड) नया आवेदन, स्टेटस चेक एवं कार्ड प्रिंट।","descEn":"MP Sambal 2.0 labour registration, status check and card printing.","kw":"संबल कार्ड श्रमिक कार्ड sambal 2.0 shramik card majdoor card","docs":["आधार कार्ड (Aadhaar Card)","समग्र आईडी e-KYC सहित (Samagra ID with e-KYC)","बैंक पासबुक (Bank Passbook)","मोबाइल नंबर (Mobile Number)"]},{"id":"farmerid","cat":"govt","icon":"🌾","hi":"किसान ID (AgriStack / Farmer Registry)","en":"Farmer ID (AgriStack Registry)","descHi":"किसानों के लिए डिजिटल किसान आईडी (फार्मर रजिस्ट्री) बनाना।","descEn":"Digital Farmer ID creation via AgriStack for MP farmers.","kw":"किसान आईडी फार्मर रजिस्ट्री agristack farmer id registry kisan","docs":["आधार कार्ड (Aadhaar Card)","खसरा / खतौनी की नकल (Land Khasra / Khatauni)","मोबाइल नंबर (Mobile Number)"]},{"id":"pmkisan","cat":"govt","icon":"🌱","hi":"PM किसान सम्मान निधि e-KYC व स्टेटस","en":"PM Kisan Samman Nidhi & e-KYC","descHi":"नया किसान पंजीयन, e-KYC, लैंड सीडिंग सुधार एवं किस्त स्टेटस चेक।","descEn":"PM Kisan new registration, e-KYC, land seeding & installment status.","kw":"पीएम किसान सम्मान निधि pm kisan samman nidhi kist ekyc status","docs":["आधार कार्ड (Aadhaar Card)","भूमि खसरा / बी-1 नकल (Land Record / B1)","बैंक पासबुक NPCI लिंक (NPCI Linked Bank Passbook)","मोबाइल नंबर (Mobile Number)"]},{"id":"pension","cat":"govt","icon":"👵","hi":"वृद्धावस्था / विधवा / विकलांग पेंशन","en":"Old Age / Widow / Disability Pension","descHi":"सामाजिक सुरक्षा पेंशन के ऑनलाइन फॉर्म, KYC व पेंशन स्टेटस जानकारी।","descEn":"Online pension forms for senior citizens, widows and divyang.","kw":"पेंशन वृद्धावस्था विधवा विकलांग pension vridha vidhwa viklang divyang","docs":["आधार कार्ड व समग्र ID (Aadhaar & Samagra ID)","बैंक पासबुक (Bank Passbook)","2 पासपोर्ट फोटो (2 Passport Photos)","मृत्यु/दिव्यांग/आयु प्रमाण पत्र (Death/Disability/Age Certificate)"]},{"id":"abha","cat":"govt","icon":"🩺","hi":"ABHA हेल्थ कार्ड","en":"ABHA Health ID Card","descHi":"डिजिटल हेल्थ अकाउंट (आभा कार्ड) तुरंत बनाना व डाउनलोड करना।","descEn":"Instant Ayushman Bharat Health Account (ABHA) ID generation.","kw":"आभा कार्ड abha health card digital health id","docs":["आधार कार्ड (Aadhaar Card)","आधार लिंक मोबाइल नंबर (Aadhaar Linked Mobile)"]},{"id":"eshram","cat":"govt","icon":"🛠️","hi":"ई-श्रम कार्ड","en":"e-Shram Card","descHi":"श्रमिक ई-श्रम कार्ड नया पंजीयन व प्रोफाइल अपडेट।","descEn":"e-Shram portal registration and detail update for workers.","kw":"ई श्रम कार्ड eshram e-shram labour card","docs":["आधार कार्ड (Aadhaar Card)","बैंक पासबुक (Bank Passbook)","मोबाइल नंबर (Mobile Number)"]},{"id":"ladli","cat":"govt","icon":"🏠","hi":"लाड़ली बहना / आवास योजना जानकारी","en":"Ladli Behna / Awas Yojana Info","descHi":"लाड़ली बहना व प्रधानमंत्री आवास योजना की सूची, स्टेटस व KYC जांच।","descEn":"Ladli Behna & PM Awas Yojana status check, list & KYC guidance.","kw":"लाड़ली बहना आवास योजना ladli behna awas yojana pmay status list","docs":["समग्र आईडी (Samagra ID)","आधार कार्ड (Aadhaar Card)","बैंक पासबुक (Bank Passbook)","रजिस्टर्ड मोबाइल नंबर (Registered Mobile)"]},{"id":"income","cat":"cert","icon":"📄","hi":"आय प्रमाण पत्र","en":"Income Certificate","descHi":"लोक सेवा / MP e-District के माध्यम से आय प्रमाण पत्र आवेदन व डाउनलोड।","descEn":"MP e-District Income Certificate online apply and download.","kw":"आय प्रमाण पत्र aay praman patra income certificate lok seva","docs":["आधार कार्ड (Aadhaar Card)","समग्र आईडी (Samagra ID)","स्व-घोषणा पत्र (Self Declaration Form)","1 पासपोर्ट फोटो (1 Passport Photo)"]},{"id":"domicile","cat":"cert","icon":"🏡","hi":"मूल निवासी प्रमाण पत्र","en":"Domicile / Mool Niwasi Certificate","descHi":"मध्यप्रदेश मूल निवासी प्रमाण पत्र ऑनलाइन आवेदन व प्रिंट।","descEn":"MP Domicile (Mool Niwasi) certificate online application.","kw":"मूल निवासी प्रमाण पत्र mool niwasi domicile certificate sthaniya","docs":["आधार कार्ड (Aadhaar Card)","समग्र आईडी (Samagra ID)","मतदाता कार्ड / राशन कार्ड / बिजली बिल (Voter ID / Ration / Electricity Bill)","स्व-घोषणा पत्र (Self Declaration)"]},{"id":"caste","cat":"cert","icon":"📑","hi":"जाति प्रमाण पत्र","en":"Caste Certificate (SC/ST/OBC)","descHi":"डिजिटल जाति प्रमाण पत्र नया आवेदन व पुराने मैन्युअल कार्ड को डिजिटल करना।","descEn":"Digital Caste Certificate apply & old certificate digitization.","kw":"जाति प्रमाण पत्र jati praman patra caste certificate obc sc st","docs":["आधार कार्ड व समग्र ID (Aadhaar & Samagra ID)","पिता/पूर्वज की भूमि या जाति प्रमाण (Father's Land/Caste Record)","मार्कशीट / मतदाता कार्ड (Marksheet / Voter ID)","1 फोटो व मोबाइल नंबर (1 Photo & Mobile)"]},{"id":"birthdeath","cat":"cert","icon":"👶","hi":"जन्म एवं मृत्यु प्रमाण पत्र","en":"Birth & Death Certificate","descHi":"जन्म या मृत्यु प्रमाण पत्र आवेदन व डिजिटल कॉपी डाउनलोड।","descEn":"Birth and Death certificate registration and download.","kw":"जन्म मृत्यु प्रमाण पत्र janm mrityu birth death certificate","docs":["अस्पताल/पंचायत पर्ची (Hospital/Panchayat Slip)","माता-पिता या आवेदक का आधार कार्ड (Parents/Applicant Aadhaar)","मोबाइल नंबर (Mobile Number)"]},{"id":"bhulekh","cat":"cert","icon":"🗺️","hi":"खसरा-खतौनी व नक्शा नकल (MP Bhulekh)","en":"Khasra, Khatauni & Map Copy","descHi":"जमीन की प्रमाणित खसरा, बी-1, खतौनी एवं नक्शा नकल तुरंत प्राप्त करें।","descEn":"Certified Khasra, B-1, Khatauni & village map copy via MP Bhulekh.","kw":"खसरा खतौनी नक्शा जमीन नकल भूलेख khasra khatauni naksha jamin land bhulekh b1","docs":["जमीन का खसरा नंबर या भूमि स्वामी का नाम (Khasra Number or Owner Name)","ग्राम, तहसील व जिला का नाम (Village, Tehsil & District)"]},{"id":"landekyc","cat":"cert","icon":"🔗","hi":"जमीन का आधार e-KYC","en":"Land Aadhaar e-KYC","descHi":"खसरा खाते से आधार कार्ड लिंक (e-KYC) करने की सुविधा।","descEn":"Link Aadhaar card with agricultural land records on MP Bhulekh.","kw":"जमीन आधार लिंक ekyc land aadhaar link bhulekh","docs":["आधार कार्ड (Aadhaar Card)","जमीन की खसरा नकल (Khasra Copy)","आधार लिंक मोबाइल नंबर (Linked Mobile Number)"]},{"id":"estamp","cat":"cert","icon":"⚖️","hi":"ई-स्टाम्प (Sampada 2.0)","en":"e-Stamp (Sampada 2.0)","descHi":"किरायानामा, शपथ पत्र, एग्रीमेंट आदि के लिए तुरंत डिजिटल ई-स्टाम्प।","descEn":"Instant e-Stamp paper for affidavits, rent agreements and deeds.","kw":"ई स्टाम्प संपदा शपथ पत्र estamp e-stamp sampada 2.0 affidavit","docs":["आवेदक का आधार कार्ड (Applicant Aadhaar Card)","स्टाम्प राशि व उद्देश्य की जानकारी (Stamp Value & Purpose)","मोबाइल नंबर (Mobile Number)"]},{"id":"pan","cat":"cert","icon":"💳","hi":"पैन कार्ड नया और सुधार (NSDL/UTI)","en":"PAN Card New & Correction","descHi":"नया पैन कार्ड बनाना, नाम/फोटो/जन्मतिथि सुधार व खोया हुआ पैन री-प्रिंट।","descEn":"New PAN card, name/DOB/photo correction and lost PAN reprint.","kw":"पैन कार्ड pan card nsdl uti correction sudhar reprint","docs":["आधार कार्ड (Aadhaar Card)","2 पासपोर्ट साइज फोटो (2 Passport Photos)","मोबाइल नंबर व ईमेल ID (Mobile & Email)","सुधार हेतु पुराना पैन कार्ड (Old PAN for Correction)"]},{"id":"passport","cat":"cert","icon":"🛂","hi":"पासपोर्ट आवेदन","en":"Passport Application","descHi":"नया पासपोर्ट व रिन्यूअल आवेदन एवं पासपोर्ट सेवा केंद्र अपॉइंटमेंट।","descEn":"Fresh & renewal passport application and PSK appointment.","kw":"पासपोर्ट passport apply renewal psk appointment","docs":["आधार कार्ड (Aadhaar Card)","पैन कार्ड / वोटर ID (PAN / Voter ID)","10वीं की मार्कशीट / जन्म प्रमाण पत्र (10th Marksheet / Birth Proof)","मोबाइल नंबर व ईमेल (Mobile & Email)"]},{"id":"dlvahan","cat":"cert","icon":"🚗","hi":"ड्राइविंग लाइसेंस व वाहन सेवाएं","en":"Driving License & Vahan Services","descHi":"लर्निंग/पक्का लाइसेंस, रिन्यूअल, RC डाउनलोड, चालान भुगतान व नाम ट्रांसफर।","descEn":"Learner/Permanent DL, RC download, challan pay & Vahan services.","kw":"ड्राइविंग लाइसेंस वाहन आरसी चालान driving licence dl sarathi vahan rc","docs":["आधार कार्ड (Aadhaar Card)","10वीं मार्कशीट / आयु प्रमाण (Age Proof)","ब्लड ग्रुप जानकारी (Blood Group)","वाहन नंबर व चेसिस नंबर (Vehicle & Chassis No. for Vahan)"]},{"id":"rojgar","cat":"cert","icon":"💼","hi":"रोजगार पंजीयन (MP Rojgar)","en":"MP Rojgar Panjiyan","descHi":"मध्यप्रदेश रोजगार पंजीयन नया रजिस्ट्रेशन एवं नवीनीकरण।","descEn":"MP Employment Exchange new registration and renewal.","kw":"रोजगार पंजीयन rojgar panjiyan employment registration","docs":["आधार कार्ड (Aadhaar Card)","समग्र आईडी (Samagra ID)","शैक्षणिक मार्कशीट (10th/12th/Graduate Marksheets)","मोबाइल नंबर (Mobile Number)"]},{"id":"gumasta","cat":"cert","icon":"🏪","hi":"गुमास्ता लाइसेंस व FSSAI रजिस्ट्रेशन","en":"Gumasta & FSSAI Food License","descHi":"दुकान व व्यापार पंजीयन (गुमास्ता) एवं फूड लाइसेंस (FSSAI) आवेदन।","descEn":"Shop Establishment (Gumasta) and FSSAI food business registration.","kw":"गुमास्ता लाइसेंस फूड लाइसेंस दुकान रजिस्ट्रेशन gumasta fssai food licence shop act","docs":["आधार कार्ड व पैन कार्ड (Aadhaar & PAN Card)","दुकान का फोटो व पता प्रमाण (Shop Photo & Address Proof)","पासपोर्ट फोटो व मोबाइल नंबर (Photo & Mobile)"]},{"id":"govtjobs","cat":"exam","icon":"📝","hi":"सभी सरकारी भर्ती फॉर्म","en":"All Govt Job Forms","descHi":"MPESB (व्यापम), SSC, रेलवे, आर्मी, पुलिस, MPPSC, पटवारी आदि के ऑनलाइन फॉर्म।","descEn":"MPESB/Vyapam, SSC, Railway, Army, Police & MPPSC online forms.","kw":"सरकारी भर्ती नौकरी फॉर्म व्यापम एसएससी रेलवे पुलिस आर्मी job form vyapam mpesb ssc railway police army mppsc","docs":["आधार कार्ड (Aadhaar Card)","10वीं/12वीं/ग्रेजुएशन मार्कशीट (Marksheets)","फोटो व हस्ताक्षर (Photo & Signature)","जाति/निवास/रोजगार पंजीयन (Caste/Domicile/Rojgar)","मोबाइल व ईमेल (Mobile & Email)"]},{"id":"admission","cat":"exam","icon":"🎓","hi":"कॉलेज/स्कूल एडमिशन व स्कॉलरशिप","en":"Admission & Scholarship (MPTAAS/NSP)","descHi":"MP ऑनलाइन कॉलेज एडमिशन (e-Pravesh), छात्रवृत्ति फॉर्म (MPTAAS / NSP)।","descEn":"College admission (e-Pravesh) and MPTAAS / NSP scholarship forms.","kw":"कॉलेज एडमिशन छात्रवृत्ति स्कॉलरशिप college admission scholarship mptaas nsp epravesh","docs":["10वीं/12वीं मार्कशीट व TC (Marksheets & TC)","आधार कार्ड व समग्र ID (Aadhaar & Samagra ID)","आय, जाति व मूल निवासी (Income, Caste & Domicile)","बैंक पासबुक (Bank Passbook)"]},{"id":"admitcard","cat":"exam","icon":"🖨️","hi":"एडमिट कार्ड व रिजल्ट डाउनलोड","en":"Admit Card & Result Download","descHi":"सभी प्रतियोगी परीक्षाओं व बोर्ड/यूनिवर्सिटी के प्रवेश पत्र व परिणाम प्रिंट।","descEn":"Download & print admit cards, scorecards and exam results.","kw":"एडमिट कार्ड प्रवेश पत्र रिजल्ट परिणाम admit card result marksheet","docs":["रजिस्ट्रेशन / रोल नंबर (Registration / Roll Number)","जन्मतिथि (Date of Birth)"]},{"id":"cpct","cat":"exam","icon":"⌨️","hi":"CPCT परीक्षा फॉर्म","en":"CPCT Exam Form","descHi":"मप्र कंप्यूटर दक्षता प्रमाणन परीक्षा (CPCT) ऑनलाइन रजिस्ट्रेशन व स्कोरकार्ड।","descEn":"MP CPCT computer typing & proficiency test form.","kw":"सीपीसीटी टाइपिंग परीक्षा cpct exam form typing","docs":["10वीं व 12वीं की मार्कशीट (10th & 12th Marksheet)","आधार कार्ड (Aadhaar Card)","फोटो, सिग्नेचर व मोबाइल नंबर (Photo, Sign & Mobile)"]},{"id":"onlinefee","cat":"exam","icon":"🧾","hi":"ऑनलाइन फीस भुगतान","en":"Online Fee Payment","descHi":"स्कूल, कॉलेज, परीक्षा व सरकारी चालान की ऑनलाइन फीस जमा करना।","descEn":"School, college, university and exam online fee payment.","kw":"ऑनलाइन फीस भुगतान चालान online fee payment college exam challan","docs":["एप्लीकेशन / एनरोलमेंट नंबर (Application / Enrollment No.)","जन्मतिथि / पासवर्ड (DOB / Password)"]},{"id":"fino","cat":"bank","icon":"🏦","hi":"Fino Payments Bank नया खाता","en":"Fino Payments Bank Account Opening","descHi":"तुरंत जीरो बैलेंस Fino बैंक खाता खोलना, डेबिट कार्ड व पासबुक सुविधा।","descEn":"Instant Fino Payments Bank account opening with ATM card.","kw":"फिनो बैंक नया खाता खोलना fino payments bank account opening","docs":["आधार कार्ड (Aadhaar Card)","पैन कार्ड (PAN Card - Optional)","मोबाइल नंबर (Mobile Number)"]},{"id":"aeps","cat":"bank","icon":"💵","hi":"आधार से पैसे निकालना व जमा (AEPS)","en":"AEPS Cash Withdrawal & Deposit","descHi":"किसी भी बैंक खाते से अंगूठा लगाकर तुरंत नकद निकासी व जमा सुविधा।","descEn":"Aadhaar biometric cash withdrawal and deposit for any bank.","kw":"आधार से पैसे निकालना जमा करना निकासी aeps cash withdrawal deposit biometric","docs":["आधार नंबर (Aadhaar Number)","बैंक का नाम (Bank Name)","खाताधारक की बायोमेट्रिक उपस्थिति (Biometric Thumb Impression)"]},{"id":"balance","cat":"bank","icon":"📊","hi":"मिनी स्टेटमेंट व बैलेंस चेक","en":"Mini Statement & Balance Check","descHi":"अंगूठे से तुरंत बैंक बैलेंस और पिछले लेन-देन का मिनी स्टेटमेंट देखें।","descEn":"Check bank balance and mini statement via Aadhaar thumb scan.","kw":"बैलेंस चेक मिनी स्टेटमेंट खाता जांच mini statement balance check","docs":["आधार नंबर (Aadhaar Number)","बैंक का नाम (Bank Name)"]},{"id":"dmt","cat":"bank","icon":"💸","hi":"मनी ट्रांसफर (Money Transfer)","en":"Domestic Money Transfer (DMT)","descHi":"भारत के किसी भी बैंक खाते में तुरंत सुरक्षित पैसे भेजें।","descEn":"Instant & secure money transfer to any bank account in India.","kw":"मनी ट्रांसफर पैसे भेजना money transfer dmt bank transfer","docs":["प्राप्तकर्ता का बैंक खाता नंबर व IFSC (Receiver Account & IFSC)","भेजने वाले का मोबाइल नंबर (Sender Mobile Number)"]},{"id":"bills","cat":"bank","icon":"💡","hi":"बिजली बिल व पानी बिल भुगतान","en":"Electricity & Water Bill Payment","descHi":"MPMKVVCL बिजली बिल, पानी बिल व सभी यूटिलिटी बिल का रसीद सहित भुगतान।","descEn":"Electricity & water bill payment with instant printed receipt.","kw":"बिजली बिल पानी बिल electricity water bill payment mpmkvvcl","docs":["IVRS / कंज्यूमर नंबर या पुराना बिल (IVRS / Consumer Number)"]},{"id":"fastag","cat":"bank","icon":"🛣️","hi":"फास्टैग रिचार्ज","en":"FASTag Recharge","descHi":"सभी बैंकों के वाहन FASTag का तुरंत रिचार्ज।","descEn":"Instant FASTag recharge for cars and commercial vehicles.","kw":"फास्टैग रिचार्ज टोल fastag recharge toll","docs":["गाड़ी का नंबर (Vehicle Registration Number)"]},{"id":"jeevan","cat":"bank","icon":"👴","hi":"जीवन प्रमाण पत्र (Pensioners)","en":"Jeevan Pramaan (Life Certificate)","descHi":"पेंशनधारियों के लिए बायोमेट्रिक डिजिटल लाइफ सर्टिफिकेट।","descEn":"Digital biometric Life Certificate for retired pensioners.","kw":"जीवन प्रमाण पत्र लाइफ सर्टिफिकेट पेंशनर jeevan pramaan life certificate","docs":["आधार कार्ड (Aadhaar Card)","PPO नंबर व बैंक खाता नंबर (PPO Number & Bank Account)","मोबाइल नंबर (Mobile Number)"]},{"id":"insurance","cat":"bank","icon":"🛡️","hi":"वाहन व हेल्थ बीमा","en":"Bike/Car & Health Insurance","descHi":"बाइक, कार, ट्रैक्टर थर्ड-पार्टी/फुल बीमा एवं हेल्थ इंश्योरेंस तुरंत पॉलिसी।","descEn":"Instant Bike, Car, Commercial vehicle & Health insurance policy.","kw":"बीमा इंश्योरेंस गाड़ी बाइक कार हेल्थ insurance bike car health vehicle","docs":["गाड़ी की RC व पुरानी पॉलिसी (Vehicle RC & Old Policy)","आधार कार्ड व मोबाइल नंबर (Aadhaar & Mobile)"]},{"id":"recharge","cat":"telecom","icon":"📱","hi":"मोबाइल व DTH रिचार्ज","en":"Mobile & DTH Recharge","descHi":"Jio, Airtel, Vi, BSNL मोबाइल रिचार्ज एवं Tata Play, Airtel, Dish TV रिचार्ज।","descEn":"All mobile prepaid/postpaid & DTH TV recharges.","kw":"मोबाइल रिचार्ज डीटीएच टीवी डिश recharge mobile dth jio airtel vi bsnl tata play","docs":["मोबाइल नंबर या DTH कस्टमर ID (Mobile No. or DTH Subscriber ID)"]},{"id":"sim","cat":"telecom","icon":"📶","hi":"नई SIM कार्ड व MNP पोर्टिंग","en":"New SIM & MNP Porting","descHi":"Jio, Airtel, Vi, BSNL की नई सिम चालू करना व नंबर बदले बिना सिम पोर्ट कराना।","descEn":"New SIM activation and mobile number portability (Jio/Airtel/Vi/BSNL).","kw":"नई सिम पोर्टिंग सिम कार्ड पोर्ट sim card new mnp port jio airtel vi bsnl","docs":["ओरिजिनल आधार कार्ड (Original Aadhaar Card)","पोर्टिंग हेतु UPC कोड (UPC Code for MNP Porting)","ग्राहक की लाइव फोटो (Customer Live Photo)"]},{"id":"tickets","cat":"telecom","icon":"🚆","hi":"ट्रेन व बस टिकट बुकिंग","en":"IRCTC Train & Bus Ticket Booking","descHi":"कन्फर्म रेलवे टिकट, तत्काल टिकट व बस टिकट बुकिंग की सुविधा।","descEn":"IRCTC authorized train ticket & intercity bus ticket booking.","kw":"ट्रेन टिकट रेलवे बस टिकट बुकिंग irctc train railway bus ticket booking tatkal","docs":["यात्रियों का नाम, उम्र व लिंग (Passenger Name, Age & Gender)","यात्रा की तारीख व स्टेशन का नाम (Travel Date & Route)","मोबाइल नंबर (Mobile Number)"]},{"id":"photo","cat":"print","icon":"📸","hi":"अर्जेंट पासपोर्ट साइज फोटो","en":"Urgent Passport Size Photo","descHi":"केवल 5 मिनट में उच्च गुणवत्ता के पासपोर्ट साइज फोटो व जॉब फॉर्म फोटो।","descEn":"High-quality urgent passport size photos ready in 5 minutes.","kw":"पासपोर्ट साइज फोटो अर्जेंट फोटो खींचना passport photo urgent","docs":["ग्राहक की उपस्थिति या मोबाइल से साफ फोटो (Live Click or Clear Photo on Phone)"]},{"id":"photocopy","cat":"print","icon":"🖨️","hi":"कलर व B/W फोटोकॉपी व लेमिनेशन","en":"Color/B&W Photocopy & Lamination","descHi":"रंगीन व ब्लैक-एंड-व्हाइट फोटोकॉपी, प्रिंटआउट एवं कार्ड/डॉक्यूमेंट लेमिनेशन।","descEn":"Color & black-and-white photocopy, printouts and lamination.","kw":"फोटोकॉपी प्रिंट कलर लेमिनेशन photocopy xerox print color lamination","docs":["मूल दस्तावेज या WhatsApp/PDF फाइल (Original Document or PDF/Image)"]},{"id":"pdfscan","cat":"print","icon":"📑","hi":"PDF स्कैनिंग व साइज सेट करना","en":"PDF Scan, Merge & Photo Resize","descHi":"डॉक्यूमेंट स्कैन करना, PDF बनाना/मर्ज करना व सरकारी फॉर्म अनुसार KB साइज सेट करना।","descEn":"Document scanning, PDF creation/merge and KB size resize for forms.","kw":"पीडीएफ स्कैन साइज सेट करना pdf scan resize kb merge compress","docs":["स्कैन किए जाने वाले कागज या फाइल (Documents or Files to Resize)"]},{"id":"frames","cat":"print","icon":"🖼️","hi":"फोटो फ्रेम, फ्लेक्स बैनर & विजिटिंग कार्ड","en":"Photo Frames, Flex & Visiting Cards","descHi":"A4, 8x12, 12x18 फोटो फ्रेम एवं दुकान/कार्यक्रम के फ्लेक्स बैनर और विजिटिंग कार्ड डिज़ाइन।","descEn":"Custom photo frames (A4, 8x12, 12x18), flex banners & visiting card design.","kw":"फोटो फ्रेम फ्लेक्स बैनर विजिटिंग कार्ड डिजाइन photo frame a4 8x12 12x18 flex banner visiting card","docs":["फोटो या दुकान/कार्यक्रम की जानकारी (Photo or Shop/Event Details)","फ्रेम या बैनर का साइज (Required Size)"]}];
+    /*SERVICES_END*/
+
+    let SERVICES = loadServices();
+    function loadServices() {
+      try { const s = localStorage.getItem("shriji_services_v2"); if (s) { const p = JSON.parse(s); if (Array.isArray(p) && p.length) return p; } } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+    }
+    function persistServices() { localStorage.setItem("shriji_services_v2", JSON.stringify(SERVICES)); }
+
+    function trackStat(path) {
+      const st = JSON.parse(localStorage.getItem("shriji_local_stats") || '{"visits":0,"installs":0,"views":{}}');
+      if (path === "visits") st.visits++;
+      else if (path === "installs") st.installs++;
+      else if (path.startsWith("views/")) { const sid = path.split("/")[1]; st.views[sid] = (st.views[sid] || 0) + 1; }
+      localStorage.setItem("shriji_local_stats", JSON.stringify(st));
+      if (!TRACK_DB_URL) return;
+      fetch(`${TRACK_DB_URL.replace(/\/+$/, "")}/stats/${path}.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ".sv": { "increment": 1 } })
+      }).catch(() => {});
+    }
+    if (!sessionStorage.getItem("sj_visited")) { sessionStorage.setItem("sj_visited", "1"); trackStat("visits"); }
+
+    (function setupManifest() {
+      const iconUrl = document.getElementById("app-icon").href;
+      const manifest = { name: "Shri Ji CSC Point & MP Online", short_name: "Shri Ji", start_url: ".", display: "standalone", background_color: "#0a2463", theme_color: "#0a2463", icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }] };
+      const link = document.createElement("link"); link.rel = "manifest";
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      document.head.appendChild(link);
+    })();
+
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; document.getElementById("nativeInstallWrap").style.display = "block"; });
+    window.addEventListener("appinstalled", () => trackStat("installs"));
+    function openInstallHelp() { if (deferredPrompt) { triggerNativeInstall(); return; } trackStat("installs"); document.getElementById("installModal").classList.add("open"); }
+    function closeInstallHelp() { document.getElementById("installModal").classList.remove("open"); }
+    async function triggerNativeInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; if (r && r.outcome === "accepted") trackStat("installs"); deferredPrompt = null; closeInstallHelp(); }
+
+    const UI_TEXT = {
+      hi: {
+        timing: "⏰ सुबह 7:30 से रात 8:30 बजे तक", install: "📲 \"Shri Ji\" ऐप सेव करें",
+        shop: "श्री जी CSC पॉइंट & श्री जी MP Online", shopSub: "Shri Ji CSC Point & Digital Seva Kendra",
+        prop: "👤 प्रो.: जीवन सिंह राजपूत", addr: "📍 बस स्टैंड, ग्राम अरनिया कलां",
+        call: "📞 अभी कॉल करें", wa: "💬 WhatsApp करें", inapp: "✉️ ऐप में मैसेज करें", floatChat: "💬 ऐप में मैसेज करें",
+        searchPh: "सेवा खोजें (जैसे: कृषि यंत्र, आयुष्मान, खसरा, Jamin, जाति, PAN, Fino)...",
+        jumpProb: "✍️ अपनी परेशानी लिखें", popular: "लोकप्रिय खोज:", catTitle: "हमारी सभी ऑनलाइन सेवाएं",
+        probTitle: "अपनी परेशानी / समस्या लिखकर भेजें",
+        probDesc: "अगर आपके फॉर्म में कोई गलती है, पैसे अटक गए हैं, या समझ नहीं आ रहा कौन सा आवेदन करें — तो नीचे लिखकर सीधे WhatsApp पर भेजें।",
+        pName: "ग्राहक का नाम (Customer Name) *", pMobile: "मोबाइल नंबर (Mobile Number) *", pCat: "समस्या का प्रकार (Problem Category) *",
+        pText: "अपनी परेशानी विस्तार से लिखें (Describe Your Problem) *", pBtn: "📲 सीधे WhatsApp पर भेजें / Send Problem on WhatsApp",
+        fShop: "श्री जी CSC पॉइंट & श्री जी MP Online", fProp: "प्रो.: जीवन सिंह राजपूत (Jeevan Singh Rajput)",
+        fAddr: "📍 बस स्टैंड, ग्राम अरनिया कलां (Bus Stand, Arniya Kalan)", fTimeH: "दुकान खुलने का समय (Shop Timings)",
+        fTime: "🕒 सुबह 7:30 से रात 8:30 बजे तक", fContH: "संपर्क नंबर (Contact / WhatsApp)",
+        fCopy: "© 2026 श्री जी CSC पॉइंट & श्री जी MP Online — डिजिटल सेवा केंद्र, अरनिया कलां",
+        mCall: "📞 कॉल", mChat: "✉️ मैसेज", mWa: "💬 WhatsApp", mDocs: "📋 आवश्यक दस्तावेज (Required Documents):",
+        mBook: "⚡ इस सेवा के लिए सीधे WhatsApp बुकिंग करें:", mSend: "📲 WhatsApp पर बुक करें (9399778372)",
+        viewDocs: "दस्तावेज देखें", bookNow: "बुक करें →", servicesWord: "सेवाएं"
+      },
+      en: {
+        timing: "⏰ 7:30 AM – 8:30 PM Daily", install: "📲 Save \"Shri Ji\" App",
+        shop: "Shri Ji CSC Point & Shri Ji MP Online", shopSub: "श्री जी CSC पॉइंट & डिजिटल सेवा केंद्र",
+        prop: "👤 Prop.: Jeevan Singh Rajput", addr: "📍 Bus Stand, Arniya Kalan",
+        call: "📞 Call Now", wa: "💬 WhatsApp Us", inapp: "✉️ Message in App", floatChat: "💬 Message in App",
+        searchPh: "Search services (e.g. Krishi Yantra, Ayushman, Khasra, Jamin, Caste, PAN)...",
+        jumpProb: "✍️ Send Your Problem", popular: "Popular Search:", catTitle: "Complete Online Services Catalog",
+        probTitle: "Send Your Problem / Custom Request",
+        probDesc: "Facing document errors, stuck payments, or unsure which form to fill? Write your problem below and send directly on WhatsApp.",
+        pName: "Customer Name *", pMobile: "Mobile Number *", pCat: "Problem Category *", pText: "Describe Your Problem in Detail *",
+        pBtn: "📲 Send Problem on WhatsApp / सीधे WhatsApp पर भेजें",
+        fShop: "Shri Ji CSC Point & Shri Ji MP Online", fProp: "Prop.: Jeevan Singh Rajput (जीवन सिंह राजपूत)",
+        fAddr: "📍 Bus Stand, Arniya Kalan (बस स्टैंड, ग्राम अरनिया कलां)", fTimeH: "Shop Timings",
+        fTime: "🕒 7:30 AM – 8:30 PM (Open Daily)", fContH: "Contact / WhatsApp Numbers",
+        fCopy: "© 2026 Shri Ji CSC Point & MP Online — Digital Seva Kendra, Arniya Kalan",
+        mCall: "📞 Call", mChat: "✉️ Message", mWa: "💬 WhatsApp", mDocs: "📋 Required Documents (आवश्यक दस्तावेज):",
+        mBook: "⚡ Book This Service Directly on WhatsApp:", mSend: "📲 Book on WhatsApp (9399778372)",
+        viewDocs: "View Docs", bookNow: "Book Now →", servicesWord: "Services"
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      const t = UI_TEXT[lang];
+      const map = { "lbl-timing": t.timing, "lbl-install": t.install, "lbl-shop": t.shop, "lbl-shop-sub": t.shopSub, "lbl-prop": t.prop, "lbl-addr": t.addr, "lbl-call": t.call, "lbl-wa": t.wa, "lbl-inapp-msg": t.inapp, "lbl-float-chat": t.floatChat, "lbl-jump-prob": t.jumpProb, "lbl-popular": t.popular, "lbl-cat-title": t.catTitle, "lbl-prob-title": t.probTitle, "lbl-prob-desc": t.probDesc, "lbl-p-name": t.pName, "lbl-p-mobile": t.pMobile, "lbl-p-cat": t.pCat, "lbl-p-text": t.pText, "lbl-p-btn": t.pBtn, "lbl-f-shop": t.fShop, "lbl-f-prop": t.fProp, "lbl-f-addr": t.fAddr, "lbl-f-time-h": t.fTimeH, "lbl-f-time": t.fTime, "lbl-f-cont-h": t.fContH, "lbl-f-copy": t.fCopy, "lbl-m-call": t.mCall, "lbl-m-chat": t.mChat, "lbl-m-wa": t.mWa, "lbl-m-docs": t.mDocs, "lbl-m-book": t.mBook, "lbl-m-send": t.mSend };
+      for (const id in map) { const el = document.getElementById(id); if (el) el.textContent = map[id]; }
+      document.getElementById("searchInput").placeholder = t.searchPh;
+      renderTabs(); renderServices();
+    }
+
+    function visibleServices() { return SERVICES.filter(s => !s.hidden); }
+    function renderTabs() {
+      const vis = visibleServices();
+      document.getElementById("categoryTabs").innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "all" ? vis.length : vis.filter(s => s.cat === c.id).length;
+        return `<button type="button" class="tab ${activeCat === c.id ? 'active' : ''}" onclick="selectCat('${c.id}')"><span>${c.icon}</span><span>${currentLang === "hi" ? c.hi : c.en}</span><span class="tab-c">${count}</span></button>`;
+      }).join("");
+    }
+    function selectCat(id) { activeCat = id; renderTabs(); renderServices(); }
+    function quickSearch(term) { document.getElementById("searchInput").value = term; activeCat = "all"; renderTabs(); renderServices(); }
+
+    function renderServices() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.getElementById("clearSearch").classList.toggle("show", q.length > 0);
+      const list = visibleServices().filter(s => {
+        if (activeCat !== "all" && s.cat !== activeCat) return false;
+        if (!q) return true;
+        const hay = `${s.hi} ${s.en} ${s.descHi} ${s.descEn} ${s.kw}`.toLowerCase();
+        return q.split(/\s+/).every(w => hay.includes(w));
+      });
+      const t = UI_TEXT[currentLang];
+      document.getElementById("resultCount").textContent = `${list.length} ${t.servicesWord}`;
+      const grid = document.getElementById("servicesGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty"><h3>${currentLang === 'hi' ? 'कोई सेवा नहीं मिली' : 'No matching service found'}</h3><button type="button" class="btn btn-call" style="margin-top:10px;" onclick="openChat()">✉️ ${currentLang === 'hi' ? 'ऐप में मैसेज करें' : 'Message in App'}</button></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(s => {
+        const catObj = CATEGORIES.find(c => c.id === s.cat) || CATEGORIES[1];
+        return `<button type="button" class="card" onclick="openModal('${s.id}')">
+          <div><div class="card-top"><div class="c-ico">${s.icon}</div><div><span class="c-tag">${currentLang === "hi" ? catObj.hi : catObj.en}</span><div class="c-title">${currentLang === "hi" ? s.hi : s.en}</div><div class="c-sub">${currentLang === "hi" ? s.en : s.hi}</div></div></div><p class="c-desc" style="margin-top:9px;">${currentLang === "hi" ? s.descHi : s.descEn}</p></div>
+          <div class="c-foot"><span class="doc-txt">📋 ${s.docs.length} ${t.viewDocs}</span><span class="cta-pill">${t.bookNow}</span></div>
+        </button>`;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const s = SERVICES.find(x => x.id === id); if (!s) return;
+      selectedService = s; trackStat("views/" + id);
+      const catObj = CATEGORIES.find(c => c.id === s.cat) || CATEGORIES[1];
+      document.getElementById("mCat").textContent = `${catObj.icon} ${currentLang === "hi" ? catObj.hi : catObj.en}`;
+      document.getElementById("mTitle").textContent = currentLang === "hi" ? s.hi : s.en;
+      document.getElementById("mSub").textContent = currentLang === "hi" ? s.en : s.hi;
+      document.getElementById("mDesc").textContent = currentLang === "hi" ? s.descHi : s.descEn;
+      document.getElementById("mDocs").innerHTML = s.docs.map(d => `<li><span>✅</span><span>${d}</span></li>`).join("");
+      document.getElementById("serviceModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("serviceModal").classList.remove("open"); }
+
+    function bookServiceWA(e) {
+      e.preventDefault(); if (!selectedService) return;
+      const msg = `🙏 *नमस्ते श्री जी CSC पॉइंट & MP Online*\n📌 *सेवा बुकिंग*\n\n🔹 *सेवा:* ${selectedService.hi} (${selectedService.en})\n👤 *नाम:* ${document.getElementById("bName").value.trim()}\n📞 *मोबाइल:* ${document.getElementById("bMobile").value.trim()}${document.getElementById("bNote").value.trim() ? `\n📝 *नोट:* ${document.getElementById("bNote").value.trim()}` : ""}`;
+      window.open(`https://wa.me/919399778372?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function sendProblemWA(e) {
+      e.preventDefault();
+      const msg = `🙏 *नमस्ते श्री जी CSC पॉइंट & MP Online*\n⚠️ *ग्राहक समस्या*\n\n👤 *नाम:* ${document.getElementById("pName").value.trim()}\n📞 *मोबाइल:* ${document.getElementById("pMobile").value.trim()}\n📂 *प्रकार:* ${document.getElementById("pCat").value}\n📝 *समस्या:*\n${document.getElementById("pText").value.trim()}`;
+      window.open(`https://wa.me/919399778372?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // Chat
+    let chatHistory = JSON.parse(localStorage.getItem("shriji_chat_v1") || "null") || [{ who: "bot", text: "🙏 नमस्ते! <b>श्री जी CSC पॉइंट & MP Online</b> में आपका स्वागत है।<br>आप यहाँ अपनी समस्या या किसी सेवा के बारे में मैसेज लिख सकते हैं।", time: "अभी" }];
+    function openChat() { renderChat(); document.getElementById("chatModal").classList.add("open"); }
+    function closeChat() { document.getElementById("chatModal").classList.remove("open"); }
+    function renderChat() {
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = chatHistory.map(m => {
+        const actions = m.forwardText ? `<div class="msg-actions">
+          <a class="mini-btn" style="background:#16a34a; color:#fff;" target="_blank" href="https://wa.me/919399778372?text=${encodeURIComponent('🙏 नमस्ते श्री जी CSC पॉइंट,\nमेरा मैसेज: ' + m.forwardText)}">📲 WhatsApp</a>
+          <a class="mini-btn" style="background:#f97316; color:#fff;" href="sms:9399778372?body=${encodeURIComponent('Shri Ji CSC: ' + m.forwardText)}">✉️ SMS</a>
+          <a class="mini-btn" style="background:#0f368c; color:#fff;" href="tel:9399778372">📞 कॉल</a></div>` : "";
+        return `<div class="msg ${m.who === 'user' ? 'msg-user' : 'msg-bot'}"><div>${m.text}</div>${actions}<span class="msg-time">${m.time}</span></div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    function getAutoReply(txt) {
+      const q = txt.toLowerCase();
+      if (q.includes("समय") || q.includes("पता") || q.includes("time") || q.includes("address")) return "🕒 <b>समय:</b> सुबह 7:30 से रात 8:30 बजे तक<br>📍 <b>पता:</b> बस स्टैंड, ग्राम अरनिया कलां<br>📞 <b>संपर्क:</b> 9399778372, 9179363142";
+      const match = visibleServices().find(s => `${s.hi} ${s.en} ${s.kw}`.toLowerCase().split(" ").some(k => k.length > 2 && q.includes(k)));
+      if (match) return `✅ <b>${match.hi}</b> के लिए आवश्यक दस्तावेज:<br>• ${match.docs.join("<br>• ")}<br><br>दुकानदार से बात करने के लिए नीचे क्लिक करें:`;
+      return "आपका मैसेज तैयार है! जीवन सिंह राजपूत जी को भेजने के लिए नीचे <b>WhatsApp</b> या <b>SMS</b> दबाएं:";
+    }
+    function sendQuickChat(text) { document.getElementById("chatInput").value = text; sendChat(new Event("submit")); }
+    function sendChat(e) {
+      e.preventDefault(); const inp = document.getElementById("chatInput"); const text = inp.value.trim(); if (!text) return;
+      const time = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      chatHistory.push({ who: "user", text, time }, { who: "bot", text: getAutoReply(text), time, forwardText: text });
+      if (chatHistory.length > 30) chatHistory = chatHistory.slice(-30);
+      localStorage.setItem("shriji_chat_v1", JSON.stringify(chatHistory)); inp.value = ""; renderChat();
+    }
+
+    // Built-in QR Poster Logic
+    function drawAppQr(text, title, sub) {
+      const box = document.getElementById("appQrCode");
+      box.innerHTML = "";
+      if (typeof QRCode === "undefined") {
+        box.innerHTML = "<div style='padding:12px; color:#dc2626; font-size:0.84rem;'>QR बनाने के लिए इंटरनेट चालू करें!</div>";
+        return;
+      }
+      new QRCode(box, { text, width: 200, height: 200, colorDark: "#0a2463", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
+      document.getElementById("qrPosterTitle").textContent = title;
+      document.getElementById("qrPosterSub").textContent = sub;
+      document.getElementById("qrLinkDisplay").textContent = text;
+    }
+    function openQrModal() {
+      document.getElementById("qrModal").classList.add("open");
+      if (/^https?:/i.test(window.location.protocol)) {
+        const liveUrl = window.location.href.split("#")[0];
+        document.getElementById("qrUrlInput").value = liveUrl;
+        drawAppQr(liveUrl, '📲 "Shri Ji" ऐप डाउनलोड करने के लिए स्कैन करें', "सभी सरकारी योजनाओं व ऑनलाइन सेवाओं की जानकारी पाएं");
+      } else {
+        setQrPreset("wa");
+      }
+    }
+    function closeQrModal() { document.getElementById("qrModal").classList.remove("open"); }
+    function generateCustomQr() {
+      let v = document.getElementById("qrUrlInput").value.trim();
+      if (!v) { alert("कृपया लिंक डालें!"); return; }
+      if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+      document.getElementById("qrUrlInput").value = v;
+      drawAppQr(v, '📲 "Shri Ji" ऐप खोलने के लिए स्कैन करें', "सभी सरकारी योजनाओं, दस्तावेजों व ऑनलाइन सेवाओं के लिए स्कैन करें");
+    }
+    function setQrPreset(type) {
+      if (type === "wa") {
+        const u = "https://wa.me/919399778372?text=" + encodeURIComponent("नमस्ते श्री जी CSC पॉइंट, मुझे ऑनलाइन सेवा की जानकारी चाहिए।");
+        document.getElementById("qrUrlInput").value = u;
+        drawAppQr(u, "💬 WhatsApp पर मैसेज करने के लिए स्कैन करें", "अपना काम या समस्या सीधे श्री जी CSC पॉइंट पर भेजें");
+      } else {
+        const u = "tel:9399778372";
+        document.getElementById("qrUrlInput").value = u;
+        drawAppQr(u, "📞 सीधे कॉल करने के लिए स्कैन करें", "जीवन सिंह राजपूत (9399778372) से बात करें");
+      }
+    }
+    function downloadQrPng() {
+      const img = document.querySelector("#appQrCode img");
+      const cv = document.querySelector("#appQrCode canvas");
+      const url = img && img.src ? img.src : (cv ? cv.toDataURL("image/png") : "");
+      if (!url) return;
+      const a = document.createElement("a"); a.href = url; a.download = "Shri-Ji-QR.png"; a.click();
+    }
+    function printQrPoster() {
+      document.body.classList.add("printing-qr");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-qr"), 300);
+    }
+
+    // ===== STEALTH OWNER-ONLY ADMIN SECURITY =====
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdmin();
+      } else {
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+      }
+    }
+
+    function ownerHash(str) {
+      const input = "SJ_CSC_667537640014::" + str + "::9399778372";
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9, h3 = 0x85ebca6b, h4 = 0xc2b2ae35;
+      let h5 = 0x27d4eb2f, h6 = 0x165667b1, h7 = 0xd3a2646c, h8 = 0xfd7046c5;
+      for (let r = 0; r < 6000; r++) {
+        for (let i = 0; i < input.length; i++) {
+          const ch = input.charCodeAt(i) ^ (r & 0xff);
+          h1 = Math.imul(h1 ^ ch, 0x01000193);
+          h2 = Math.imul(h2 ^ (h1 >>> 13), 0x85ebca6b);
+          h3 = Math.imul(h3 ^ (h2 + ch), 0xc2b2ae35);
+          h4 = Math.imul(h4 ^ (h3 >>> 15), 0x27d4eb2f);
+          h5 = Math.imul(h5 ^ (h4 + i), 0x165667b1);
+          h6 = Math.imul(h6 ^ (h5 >>> 11), 0x9e3779b9);
+          h7 = Math.imul(h7 ^ (h6 + r), 0x45d9f3b);
+          h8 = Math.imul(h8 ^ (h7 >>> 16), 0x119de1f3);
+        }
+      }
+      return [h1, h2, h3, h4, h5, h6, h7, h8].map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+    }
+
+    function verifySecretPin(pin) {
+      if (OWNER_HASH) {
+        return ownerHash(pin) === OWNER_HASH;
+      }
+      // Initial setup check before owner sets custom encrypted password
+      return Array.from(pin).map((c, i) => c.charCodeAt(0) + i * 3).join(",") === "56,54,61,59";
+    }
+
+    function checkLockoutState() {
+      const lockUntil = Number(localStorage.getItem("shriji_lock_until") || 0);
+      const warn = document.getElementById("lockWarnBox");
+      if (Date.now() < lockUntil) {
+        const remSec = Math.ceil((lockUntil - Date.now()) / 1000);
+        const min = Math.floor(remSec / 60);
+        const sec = remSec % 60;
+        warn.style.display = "block";
+        warn.textContent = `🚫 3 बार गलत पासवर्ड! सुरक्षा के लिए एडमिन पैनल ${min} मिनट ${sec} सेकंड के लिए ब्लॉक है।`;
+        return true;
+      }
+      warn.style.display = "none";
+      return false;
+    }
+
+    function resetAdminIdleTimer() {
+      clearTimeout(adminIdleTimer);
+      if (adminUnlocked) {
+        adminIdleTimer = setTimeout(() => {
+          lockAdminNow();
+        }, 10 * 60 * 1000); // 10 minutes auto-lock
+      }
+    }
+
+    function openAdmin() {
+      adminUnlocked = false;
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLockBox").style.display = "block";
+      document.getElementById("adminBody").style.display = "none";
+      checkLockoutState();
+      document.getElementById("adminModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+    }
+
+    function lockAdminNow() {
+      adminUnlocked = false;
+      clearTimeout(adminIdleTimer);
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLockBox").style.display = "block";
+      document.getElementById("adminBody").style.display = "none";
+    }
+
+    function closeAdmin() {
+      lockAdminNow();
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function unlockAdmin(e) {
+      if (e) e.preventDefault();
+      if (checkLockoutState()) return;
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (!pin) return;
+
+      if (verifySecretPin(pin)) {
+        localStorage.removeItem("shriji_fail_count");
+        localStorage.removeItem("shriji_lock_until");
+        document.getElementById("lockWarnBox").style.display = "none";
+        adminUnlocked = true;
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminBody").style.display = "block";
+        document.getElementById("fbUrlInput").value = TRACK_DB_URL;
+        loadLiveStats();
+        renderAdminList();
+        resetAdminIdleTimer();
+      } else {
+        let fails = Number(localStorage.getItem("shriji_fail_count") || 0) + 1;
+        document.getElementById("adminPinInput").value = "";
+        const warn = document.getElementById("lockWarnBox");
+        if (fails >= 3) {
+          localStorage.setItem("shriji_lock_until", String(Date.now() + 5 * 60 * 1000));
+          localStorage.setItem("shriji_fail_count", "0");
+          checkLockoutState();
+        } else {
+          localStorage.setItem("shriji_fail_count", String(fails));
+          warn.style.display = "block";
+          warn.textContent = `❌ गलत पासवर्ड! (${3 - fails} प्रयास बाकी हैं, उसके बाद 5 मिनट के लिए लॉक हो जाएगा)`;
+        }
+      }
+    }
+
+    function changeOwnerPassword(e) {
+      e.preventDefault();
+      if (!adminUnlocked) return;
+      const p1 = document.getElementById("newOwnerPass").value.trim();
+      const p2 = document.getElementById("confirmOwnerPass").value.trim();
+      if (p1.length < 6) { alert("पासवर्ड कम से कम 6 अक्षर या अंक का रखें!"); return; }
+      if (p1 !== p2) { alert("दोनों पासवर्ड एक जैसे नहीं हैं!"); return; }
+      OWNER_HASH = ownerHash(p1);
+      localStorage.setItem("shriji_owner_hash", OWNER_HASH);
+      document.getElementById("newOwnerPass").value = "";
+      document.getElementById("confirmOwnerPass").value = "";
+      resetAdminIdleTimer();
+      alert("✅ आपका नया सीक्रेट पासवर्ड सेट हो गया! अब '📥 अपडेटेड index.html डाउनलोड करें' बटन दबाकर नई फाइल अपलोड करें ताकि यह पासवर्ड पक्का हो जाए।");
+    }
+
+    function saveFbUrl() {
+      if (!adminUnlocked) return;
+      const val = document.getElementById("fbUrlInput").value.trim().replace(/\/+$/, "");
+      TRACK_DB_URL = val; localStorage.setItem("shriji_fb_url", val); loadLiveStats(); resetAdminIdleTimer();
+      alert("✅ Firebase URL सेव हो गया! अब 'अपडेटेड index.html डाउनलोड करें' दबाकर अपलोड करें।");
+    }
+
+    async function loadLiveStats() {
+      if (!adminUnlocked) return;
+      const topBox = document.getElementById("stTopList");
+      let data = JSON.parse(localStorage.getItem("shriji_local_stats") || '{"visits":0,"installs":0,"views":{}}');
+      let sourceNote = "⚠️ अभी सिर्फ इस फोन की गिनती दिख रही है। सभी ग्राहकों की गिनती देखने के लिए नीचे Firebase URL डालें।";
+      if (TRACK_DB_URL) {
+        try { const r = await fetch(`${TRACK_DB_URL.replace(/\/+$/, "")}/stats.json`); const fb = await r.json(); if (fb) data = fb; sourceNote = "✅ लाइव डेटा (सभी ग्राहकों के मोबाइल से):"; }
+        catch (e) { sourceNote = "⚠️ Firebase से जुड़ने में समस्या — अभी स्थानीय गिनती दिख रही है।"; }
+      }
+      const views = data.views || {};
+      document.getElementById("stVisits").textContent = data.visits || 0;
+      document.getElementById("stInstalls").textContent = data.installs || 0;
+      document.getElementById("stViews").textContent = Object.values(views).reduce((a, b) => a + (Number(b) || 0), 0);
+      const sorted = Object.entries(views).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      topBox.innerHTML = `<div style="margin-bottom:6px; font-weight:700; color:var(--blue-900);">${sourceNote}</div>` +
+        (sorted.length ? sorted.map(([id, cnt]) => { const s = SERVICES.find(x => x.id === id); return `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed #cbd5e1;"><span>${s ? s.icon + " " + s.hi : id}</span><strong>${cnt} बार</strong></div>`; }).join("") : "<div style='color:var(--muted);'>अभी कोई योजना क्लिक नहीं हुई है।</div>");
+    }
+
+    function renderAdminList() {
+      if (!adminUnlocked) return;
+      const f = document.getElementById("adminFilter").value.trim().toLowerCase();
+      document.getElementById("adminList").innerHTML = SERVICES.filter(s => !f || `${s.hi} ${s.en} ${s.kw}`.toLowerCase().includes(f)).map(s => `
+        <div class="admin-item ${s.hidden ? 'hidden-srv' : ''}">
+          <div style="flex:1; min-width:180px;"><strong>${s.icon} ${s.hi}</strong><div style="font-size:0.75rem; color:var(--muted);">${s.en} ${s.hidden ? '(बंद / Hidden)' : ''}</div></div>
+          <div class="admin-btns">
+            <button type="button" class="mini-btn" style="background:#e2e8f0;" onclick="toggleHideService('${s.id}')">${s.hidden ? '👁️ चालू' : '🚫 बंद'}</button>
+            <button type="button" class="mini-btn" style="background:#dbeafe; color:#0f368c;" onclick="editAdminService('${s.id}')">✏️ एडिट</button>
+            <button type="button" class="mini-btn" style="background:#fee2e2; color:#b91c1c;" onclick="deleteAdminService('${s.id}')">🗑️</button>
+          </div>
+        </div>`).join("");
+    }
+    function resetAdminForm() { document.getElementById("aEditId").value = ""; document.getElementById("adminFormTitle").textContent = "➕ नई योजना / सेवा जोड़ें"; document.getElementById("aCat").value = "govt"; document.getElementById("aIcon").value = "🏛️"; document.getElementById("aHi").value = ""; document.getElementById("aEn").value = ""; document.getElementById("aDescHi").value = ""; document.getElementById("aDocs").value = ""; document.getElementById("aKw").value = ""; }
+    function saveAdminService(e) {
+      e.preventDefault(); if (!adminUnlocked) return;
+      const editId = document.getElementById("aEditId").value;
+      const hi = document.getElementById("aHi").value.trim(), en = document.getElementById("aEn").value.trim() || hi;
+      const descHi = document.getElementById("aDescHi").value.trim() || `${hi} के ऑनलाइन आवेदन एवं जानकारी की सुविधा।`;
+      const docs = document.getElementById("aDocs").value.split(/[\n,]+/).map(x => x.trim()).filter(Boolean);
+      const kw = (document.getElementById("aKw").value.trim() + " " + hi + " " + en).trim();
+      const obj = { id: editId || "srv_" + Date.now(), cat: document.getElementById("aCat").value, icon: document.getElementById("aIcon").value.trim() || "🏛️", hi, en, descHi, descEn: descHi, kw, docs };
+      if (editId) { const i = SERVICES.findIndex(x => x.id === editId); if (i > -1) SERVICES[i] = { ...SERVICES[i], ...obj }; } else SERVICES.unshift(obj);
+      persistServices(); resetAdminForm(); renderAdminList(); renderTabs(); renderServices(); resetAdminIdleTimer(); alert("✅ सेव हो गया!");
+    }
+    function editAdminService(id) {
+      if (!adminUnlocked) return;
+      const s = SERVICES.find(x => x.id === id); if (!s) return;
+      document.getElementById("aEditId").value = s.id; document.getElementById("adminFormTitle").textContent = "✏️ योजना एडिट करें";
+      document.getElementById("aCat").value = s.cat; document.getElementById("aIcon").value = s.icon; document.getElementById("aHi").value = s.hi; document.getElementById("aEn").value = s.en;
+      document.getElementById("aDescHi").value = s.descHi; document.getElementById("aDocs").value = s.docs.join("\n"); document.getElementById("aKw").value = s.kw;
+      document.getElementById("adminModal").querySelector(".modal").scrollTop = 0; resetAdminIdleTimer();
+    }
+    function toggleHideService(id) { if (!adminUnlocked) return; const s = SERVICES.find(x => x.id === id); if (!s) return; s.hidden = !s.hidden; persistServices(); renderAdminList(); renderTabs(); renderServices(); resetAdminIdleTimer(); }
+    function deleteAdminService(id) { if (!adminUnlocked) return; if (!confirm("हटाएं?")) return; SERVICES = SERVICES.filter(x => x.id !== id); persistServices(); renderAdminList(); renderTabs(); renderServices(); resetAdminIdleTimer(); }
+    function resetDefaultServices() { if (!adminUnlocked) return; if (!confirm("सभी सेवाएं पहले जैसी करें?")) return; SERVICES = JSON.parse(JSON.stringify(DEFAULT_SERVICES)); localStorage.removeItem("shriji_services_v2"); renderAdminList(); renderTabs(); renderServices(); resetAdminIdleTimer(); }
+
+    function exportUpdatedHtml() {
+      if (!adminUnlocked) return;
+      const clone = document.documentElement.cloneNode(true);
+      ["servicesGrid", "categoryTabs", "chatMessages", "adminList", "stTopList", "appQrCode"].forEach(id => { const el = clone.querySelector("#" + id); if (el) el.innerHTML = ""; });
+      clone.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
+      const al = clone.querySelector("#adminLockBox"); if (al) al.style.display = "block";
+      const ab = clone.querySelector("#adminBody"); if (ab) ab.style.display = "none";
+      ["#adminPinInput", "#newOwnerPass", "#confirmOwnerPass"].forEach(sel => { const inp = clone.querySelector(sel); if (inp) inp.setAttribute("value", ""); });
+      const sc = clone.querySelector("#appScript");
+      if (sc) {
+        let txt = sc.textContent;
+        const a1 = "/*ADMIN_AUTH_START*/", a2 = "/*ADMIN_AUTH_END*/", ai1 = txt.indexOf(a1), ai2 = txt.indexOf(a2);
+        if (ai1 !== -1 && ai2 !== -1) txt = txt.slice(0, ai1 + a1.length) + `\n    const DEFAULT_OWNER_HASH = ${JSON.stringify(OWNER_HASH)};\n    ` + txt.slice(ai2);
+        const c1 = "/*CONFIG_START*/", c2 = "/*CONFIG_END*/", ci1 = txt.indexOf(c1), ci2 = txt.indexOf(c2);
+        if (ci1 !== -1 && ci2 !== -1) txt = txt.slice(0, ci1 + c1.length) + `\n    const DEFAULT_TRACK_DB_URL = ${JSON.stringify(TRACK_DB_URL)};\n    ` + txt.slice(ci2);
+        const s1 = "/*SERVICES_START*/", s2 = "/*SERVICES_END*/", si1 = txt.indexOf(s1), si2 = txt.indexOf(s2);
+        if (si1 !== -1 && si2 !== -1) txt = txt.slice(0, si1 + s1.length) + `\n    const DEFAULT_SERVICES = ${JSON.stringify(SERVICES)};\n    ` + txt.slice(si2);
+        sc.textContent = txt;
+      }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html" })); a.download = "index.html"; a.click();
+      resetAdminIdleTimer();
+    }
+
+    // Secret URL / Keyboard shortcut for owner
+    if (new URLSearchParams(window.location.search).get("owner") === "shriji") {
+      try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+      setTimeout(openAdmin, 250);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderServices);
+    document.getElementById("clearSearch").addEventListener("click", () => { document.getElementById("searchInput").value = ""; renderServices(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeModal(); closeChat(); closeInstallHelp(); closeAdmin(); closeQrModal(); }
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); openAdmin(); }
+    });
+    renderTabs(); renderServices();
+  </script>
+
+</body></html>

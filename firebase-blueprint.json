@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Editable storefront configuration, shop metadata, announcements, and section highlight timestamps.",
+      "type": "object",
+      "properties": {
+        "shopNameHi": { "type": "string", "maxLength": 160 },
+        "shopNameEn": { "type": "string", "maxLength": 160 },
+        "shopSubHi": { "type": "string", "maxLength": 200 },
+        "shopSubEn": { "type": "string", "maxLength": 200 },
+        "cscId": { "type": "string", "maxLength": 40 },
+        "propHi": { "type": "string", "maxLength": 120 },
+        "propEn": { "type": "string", "maxLength": 120 },
+        "addressHi": { "type": "string", "maxLength": 200 },
+        "addressEn": { "type": "string", "maxLength": 200 },
+        "timingsHi": { "type": "string", "maxLength": 120 },
+        "timingsEn": { "type": "string", "maxLength": 120 },
+        "phonePrimary": { "type": "string", "maxLength": 20 },
+        "phoneSecondary": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "announcementHi": { "type": "string", "maxLength": 400 },
+        "announcementEn": { "type": "string", "maxLength": 400 },
+        "announcementActive": { "type": "boolean" },
+        "catalogTitleHi": { "type": "string", "maxLength": 120 },
+        "catalogTitleEn": { "type": "string", "maxLength": 120 },
+        "probTitleHi": { "type": "string", "maxLength": 140 },
+        "probTitleEn": { "type": "string", "maxLength": 140 },
+        "probDescHi": { "type": "string", "maxLength": 500 },
+        "probDescEn": { "type": "string", "maxLength": 500 },
+        "popularChips": { "type": "array" },
+        "editedSections": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shopNameHi",
+        "shopNameEn",
+        "cscId",
+        "phonePrimary",
+        "whatsappNumber",
+        "updatedAt"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "A CSC or MP Online service card with bilingual copy, required documents, and edit highlight state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cat": { "type": "string", "enum": ["govt", "cert", "exam", "bank", "telecom", "print"] },
+        "icon": { "type": "string", "maxLength": 16 },
+        "hi": { "type": "string", "maxLength": 180 },
+        "en": { "type": "string", "maxLength": 180 },
+        "descHi": { "type": "string", "maxLength": 600 },
+        "descEn": { "type": "string", "maxLength": 600 },
+        "kw": { "type": "string", "maxLength": 500 },
+        "docs": { "type": "array" },
+        "hidden": { "type": "boolean" },
+        "isHighlighted": { "type": "boolean" },
+        "highlightTag": { "type": "string", "maxLength": 40 },
+        "lastEditedAtMs": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "cat", "icon", "hi", "en", "descHi", "descEn", "docs", "updatedAt"]
+    },
+    "VisitLog": {
+      "title": "VisitLog",
+      "description": "Anonymous visitor and service-view timestamp log for analytics.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string", "enum": ["visit", "service_view", "app_install", "whatsapp_click"] },
+        "serviceId": { "type": "string", "maxLength": 80 },
+        "serviceTitle": { "type": "string", "maxLength": 180 },
+        "lang": { "type": "string", "enum": ["hi", "en"] },
+        "deviceType": { "type": "string", "enum": ["Mobile", "Desktop", "Tablet"] },
+        "visitorId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewedAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "lang", "deviceType", "visitorId", "viewedAtMs", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portal owner account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["owner"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": "SiteConfig",
+      "description": "Publicly readable shop configuration, writable only by verified owner."
+    },
+    "/services/{serviceId}": {
+      "schema": "ServiceItem",
+      "description": "Publicly readable service catalog items, writable only by verified owner."
+    },
+    "/visit_logs/{logId}": {
+      "schema": "VisitLog",
+      "description": "Anonymous visitor view event logs; anyone can log a valid view event, only verified owner can read or clear logs."
+    },
+    "/admins/{uid}": {
+      "schema": "AdminUser",
+      "description": "Admin role lookup documents."
+    }
+  }
+}

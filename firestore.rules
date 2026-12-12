@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerifiedUser() && request.auth.token.email == 'd9474026@gmail.com';
+    }
+
+    function isAdmin() {
+      return isOwnerEmail() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['shopNameHi', 'shopNameEn', 'cscId', 'phonePrimary', 'whatsappNumber', 'updatedAt'])
+        && data.keys().hasOnly([
+          'shopNameHi', 'shopNameEn', 'shopSubHi', 'shopSubEn', 'cscId',
+          'propHi', 'propEn', 'addressHi', 'addressEn',
+          'timingsHi', 'timingsEn', 'phonePrimary', 'phoneSecondary', 'whatsappNumber',
+          'announcementHi', 'announcementEn', 'announcementActive',
+          'catalogTitleHi', 'catalogTitleEn',
+          'probTitleHi', 'probTitleEn', 'probDescHi', 'probDescEn',
+          'popularChips', 'editedSections', 'updatedAt'
+        ])
+        && data.shopNameHi is string && data.shopNameHi.size() >= 1 && data.shopNameHi.size() <= 160
+        && data.shopNameEn is string && data.shopNameEn.size() >= 1 && data.shopNameEn.size() <= 160
+        && isOptStr(data, 'shopSubHi', 200)
+        && isOptStr(data, 'shopSubEn', 200)
+        && data.cscId is string && data.cscId.size() <= 40
+        && isOptStr(data, 'propHi', 120)
+        && isOptStr(data, 'propEn', 120)
+        && isOptStr(data, 'addressHi', 200)
+        && isOptStr(data, 'addressEn', 200)
+        && isOptStr(data, 'timingsHi', 120)
+        && isOptStr(data, 'timingsEn', 120)
+        && data.phonePrimary is string && data.phonePrimary.size() <= 20
+        && isOptStr(data, 'phoneSecondary', 20)
+        && data.whatsappNumber is string && data.whatsappNumber.size() <= 20
+        && isOptStr(data, 'announcementHi', 400)
+        && isOptStr(data, 'announcementEn', 400)
+        && (!('announcementActive' in data) || data.announcementActive is bool)
+        && isOptStr(data, 'catalogTitleHi', 120)
+        && isOptStr(data, 'catalogTitleEn', 120)
+        && isOptStr(data, 'probTitleHi', 140)
+        && isOptStr(data, 'probTitleEn', 140)
+        && isOptStr(data, 'probDescHi', 500)
+        && isOptStr(data, 'probDescEn', 500)
+        && (!('popularChips' in data) || (
+          data.popularChips is list && data.popularChips.size() <= 16 &&
+          (data.popularChips.size() == 0 || data.popularChips[0] is string)
+        ))
+        && (!('editedSections' in data) || (
+          data.editedSections is map && data.editedSections.keys().size() <= 20
+        ))
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidServiceItem(data, docId) {
+      return data.keys().hasAll(['id', 'cat', 'icon', 'hi', 'en', 'descHi', 'descEn', 'docs', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'cat', 'icon', 'hi', 'en', 'descHi', 'descEn', 'kw',
+          'docs', 'hidden', 'isHighlighted', 'highlightTag', 'lastEditedAtMs', 'sortOrder', 'updatedAt'
+        ])
+        && data.id is string && data.id == docId && isValidId(data.id)
+        && data.cat in ['govt', 'cert', 'exam', 'bank', 'telecom', 'print']
+        && data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 16
+        && data.hi is string && data.hi.size() >= 1 && data.hi.size() <= 180
+        && data.en is string && data.en.size() >= 1 && data.en.size() <= 180
+        && data.descHi is string && data.descHi.size() <= 600
+        && data.descEn is string && data.descEn.size() <= 600
+        && isOptStr(data, 'kw', 500)
+        && data.docs is list && data.docs.size() <= 25
+        && (data.docs.size() == 0 || data.docs[0] is string)
+        && (!('hidden' in data) || data.hidden is bool)
+        && (!('isHighlighted' in data) || data.isHighlighted is bool)
+        && isOptStr(data, 'highlightTag', 40)
+        && (!('lastEditedAtMs' in data) || data.lastEditedAtMs is number)
+        && (!('sortOrder' in data) || data.sortOrder is number)
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidVisitLog(data) {
+      return data.keys().hasAll(['eventType', 'lang', 'deviceType', 'visitorId', 'viewedAtMs', 'createdAt'])
+        && data.keys().hasOnly(['eventType', 'serviceId', 'serviceTitle', 'lang', 'deviceType', 'visitorId', 'viewedAtMs', 'createdAt'])
+        && data.eventType in ['visit', 'service_view', 'app_install', 'whatsapp_click']
+        && isOptStr(data, 'serviceId', 80)
+        && isOptStr(data, 'serviceTitle', 180)
+        && data.lang in ['hi', 'en']
+        && data.deviceType in ['Mobile', 'Desktop', 'Tablet']
+        && data.visitorId is string && data.visitorId.size() >= 4 && data.visitorId.size() <= 64 && data.visitorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.viewedAtMs is number
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // Storefront configuration (public read, owner write)
+    match /site_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidId(configId) && isValidSiteConfig(incoming());
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    // Service catalog items (public read, owner write)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(serviceId) && isValidServiceItem(incoming(), serviceId);
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    // Visitor analytics logs (anyone can create valid non-PII view log; only owner can read/delete)
+    match /visit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isValidVisitLog(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    // Owner / Admin directory
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && (request.auth.uid == uid || isOwnerEmail());
+      allow list: if isOwnerEmail();
+      allow create, update, delete: if isOwnerEmail() && isValidId(uid)
+        && incoming().keys().hasAll(['email', 'role'])
+        && incoming().keys().hasOnly(['email', 'role'])
+        && incoming().email is string && incoming().email.size() <= 160
+        && incoming().role == 'owner';
+    }
+  }
+}

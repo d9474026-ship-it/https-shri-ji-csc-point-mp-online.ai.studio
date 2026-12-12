@@ -1,0 +1,8 @@
+{
+  "name": "Shri Ji CSC Point & MP Online",
+  "description": "Live editable portal for Shri Ji CSC Point & MP Online with edit highlights, real-time visitor view logs, QR poster, and online hosting guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
